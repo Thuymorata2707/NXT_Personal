@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vietmed-50: #fff6f6;
+  --color-vietmed-100: #ffe8e9;
+  --color-vietmed-200: #ffd1d5;
+  --color-vietmed-300: #f5a2aa;
+  --color-vietmed-500: #d94d5e;
+  --color-vietmed-700: #b42336;
+  --color-vietmed-800: #941d2d;
+  --color-vietmed-900: #741725;
+  --color-medical-navy: #16324f;
+  --font-sans: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

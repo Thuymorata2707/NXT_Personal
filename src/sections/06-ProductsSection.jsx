@@ -1,15 +1,19 @@
 import { productCards } from "../data/productDetails.js";
 import SectionHeading from "../components/SectionHeading.jsx";
+import { CapabilityCards } from "./05-CapabilitiesSection.jsx";
 
 export default function ProductsSection() {
   return (
-    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="products">
+    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="capabilities">
       <div data-reveal>
-        <SectionHeading kicker="05 / Product knowledge" description="Bốn nhóm thiết bị trong hệ sinh thái Vietmed. Nội dung thể hiện phạm vi đang tìm hiểu, không thay cho đánh giá mức độ thành thạo.">
-          Hiểu sản phẩm,<br />tích lũy từ thực tế.
+        <SectionHeading kicker="Năng lực chuyên môn" description="Kết hợp kỹ thuật thiết bị y tế với nền tảng công nghệ thông tin và trải nghiệm thực tế tại Vietmed.">
+          Năng lực và nhóm thiết bị.
         </SectionHeading>
       </div>
-      <div className="grid gap-5 lg:grid-cols-2" data-reveal>
+      <CapabilityCards />
+      <div id="products" className="scroll-mt-28 pt-10 md:pt-12">
+        <h3 className="mb-5 text-xl font-semibold tracking-tight text-slate-950">Nhóm sản phẩm đang tìm hiểu</h3>
+        <div className="grid gap-5 lg:grid-cols-2" data-reveal>
         {productCards.map((product) => (
           <article className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-200 hover:shadow-xl hover:shadow-red-900/5" key={product.number}>
             <div className="relative aspect-[1.8] overflow-hidden bg-gradient-to-br from-red-50 via-white to-rose-100">
@@ -33,6 +37,7 @@ export default function ProductsSection() {
             </div>
           </article>
         ))}
+        </div>
       </div>
     </section>
   );

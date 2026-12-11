@@ -12,7 +12,7 @@ const areas = [
 export default function DevelopmentSection() {
   return (
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="growth">
-      <div data-reveal><SectionHeading kicker="07 / Personal growth" description="Các trọng tâm phát triển trong giai đoạn đầu làm quen với công việc kỹ thuật thiết bị y tế.">Nền tảng đang hình thành,<br />năng lực tiếp tục bồi đắp.</SectionHeading></div>
+      <div data-reveal><SectionHeading kicker="10 / Phát triển bản thân" description="Những khía cạnh tôi tiếp tục rèn luyện trong công việc kỹ thuật thiết bị y tế.">Nền tảng đang hình thành,<br />năng lực tiếp tục bồi đắp.</SectionHeading></div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
         {areas.map((area) => <article className="grid grid-cols-[52px_1fr] gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" key={area.number}>
           <span className="font-mono text-sm font-semibold text-red-700">{area.number}</span>

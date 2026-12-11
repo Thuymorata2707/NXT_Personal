@@ -12,6 +12,8 @@ function NavigationIcon({ name, active }) {
     compass: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z" /></>,
     home: <><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6" /></>,
     timeline: <><path d="M5 5v14M5 7h7M5 12h11M5 17h7" /><circle cx="14" cy="7" r="2" /><circle cx="18" cy="12" r="2" /><circle cx="14" cy="17" r="2" /></>,
+    code: <><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></>,
+    mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>,
   };
 
   return (

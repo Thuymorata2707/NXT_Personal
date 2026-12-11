@@ -3,17 +3,14 @@ import { animate, inView } from "motion/react";
 import AboutSection from "./sections/02-AboutSection.jsx";
 import CompanyOverviewSection from "./sections/03-CompanyOverviewSection.jsx";
 import CursorSpotlight from "./components/CursorSpotlight.jsx";
-import DevelopmentSection from "./sections/07-DevelopmentSection.jsx";
-import DirectionSection from "./sections/09-DirectionSection.jsx";
+import EducationSection from "./sections/09-EducationSection.jsx";
 import HeroSection from "./sections/01-HeroSection.jsx";
-import InstallationGallery from "./sections/06-InstallationGallery.jsx";
-import LessonsSection from "./sections/08-LessonsSection.jsx";
-import ProductsSection from "./sections/05-ProductsSection.jsx";
+import ProductsSection from "./sections/06-ProductsSection.jsx";
+import ContactSection from "./sections/14-ContactSection.jsx";
 import ProductDetailPage from "./components/ProductDetailPage.jsx";
 import SectionNavigation from "./components/SectionNavigation.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
-import ThankYouSection from "./sections/10-ThankYouSection.jsx";
 import WorkTimeline from "./sections/04-WorkTimeline.jsx";
 import { sectionNavigation } from "./data/portfolio.js";
 import { productDetails } from "./data/productDetails.js";
@@ -84,7 +81,7 @@ export default function App() {
 
   if (selectedProduct) {
     return (
-      <div ref={pageRef} className="min-h-screen bg-white text-slate-900 selection:bg-vietmed-100 selection:text-vietmed-900">
+      <div ref={pageRef} className="report-canvas min-h-screen text-slate-900 selection:bg-vietmed-100 selection:text-vietmed-900">
         <CursorSpotlight />
         <SiteHeader isProductPage />
         <ProductDetailPage product={selectedProduct} />
@@ -95,7 +92,7 @@ export default function App() {
 
   if (isUnknownProductRoute) {
     return (
-      <div className="min-h-screen bg-white text-slate-900">
+      <div className="report-canvas min-h-screen text-slate-900">
         <SiteHeader isProductPage />
         <main className="mx-auto grid min-h-[65vh] max-w-3xl place-items-center px-5 text-center">
           <div><p className="font-mono text-xs uppercase tracking-[.16em] text-vietmed-800">404 / Product page</p><h1 className="mt-4 text-3xl font-semibold">Không tìm thấy trang thiết bị.</h1><a className="mt-6 inline-flex rounded-full bg-vietmed-700 px-5 py-3 font-semibold text-white hover:bg-vietmed-800" href="/#products">Quay lại danh sách sản phẩm</a></div>
@@ -106,7 +103,7 @@ export default function App() {
   }
 
   return (
-    <div ref={pageRef} className="min-h-screen overflow-hidden bg-white text-slate-900 selection:bg-red-100 selection:text-red-950">
+    <div ref={pageRef} className="report-canvas min-h-screen overflow-hidden text-slate-900 selection:bg-red-100 selection:text-red-950">
       <CursorSpotlight />
       <SiteHeader activeSection={activeSection} />
       <SectionNavigation activeSection={activeSection} />
@@ -116,11 +113,8 @@ export default function App() {
         <CompanyOverviewSection />
         <WorkTimeline />
         <ProductsSection />
-        <InstallationGallery />
-        <DevelopmentSection />
-        <LessonsSection />
-        <DirectionSection />
-        <ThankYouSection />
+        <EducationSection />
+        <ContactSection />
       </main>
       <SiteFooter />
     </div>

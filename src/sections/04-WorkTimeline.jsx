@@ -1,32 +1,41 @@
 import { workTimeline } from "../data/portfolio.js";
-import SectionHeading from "../components/SectionHeading.jsx";
+import { ProjectCards } from "./07-ProjectsSection.jsx";
+import { BlogTopics } from "./13-TechnicalBlogSection.jsx";
 
 export default function WorkTimeline() {
   return (
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="journey">
       <div data-reveal>
-        <SectionHeading kicker="04 / Learning journey · 2025–2026" description="Từ tốt nghiệp, làm quen hoạt động công ty, tham gia công việc kỹ thuật đến giai đoạn thử việc.">
-          Hành trình học việc<br />và thử việc.
-        </SectionHeading>
+        <div className="mb-10 max-w-3xl sm:mb-14">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[.17em] text-red-700">Kinh nghiệm · 2025–2026</p>
+          <h2 className="mt-3 text-4xl font-semibold leading-tight tracking-[-.045em] text-slate-950 sm:text-5xl">Hành trình của tôi</h2>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+            Quá trình làm việc tại Vietmed, từ tìm hiểu hoạt động công ty đến học việc và tham gia công việc tại phòng Kỹ thuật.
+          </p>
+        </div>
       </div>
-      <ol className="relative mx-auto max-w-4xl border-l border-red-200 pl-7 sm:pl-9" data-reveal>
+      <ol className="work-timeline" data-reveal>
         {workTimeline.map((stage, index) => (
-          <li className="relative pb-7 last:pb-0 sm:pb-8" key={stage.date}>
+          <li className={`work-timeline-item ${index % 2 === 0 ? "is-left" : "is-right"}`} key={stage.date}>
             <span
-              className={`absolute -left-[34px] top-1.5 grid size-3.5 place-items-center rounded-full border-[3px] border-white ring-1 ring-red-200 sm:-left-[42px] ${index === workTimeline.length - 1 ? "bg-red-700" : "bg-red-300"}`}
+              className={`work-timeline-marker ${index === workTimeline.length - 1 ? "is-current" : ""}`}
               aria-hidden="true"
             />
-            <div className="mb-3 flex flex-wrap items-center gap-2.5">
-              <time className="text-sm font-bold text-red-800">{stage.date}</time>
-              <span className="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-800">{stage.label}</span>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-              <h3 className="font-semibold tracking-tight text-slate-950">{stage.title}</h3>
-              <p className="mt-2 leading-7 text-slate-600">{stage.description}</p>
+            <div className="work-timeline-card">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <time className="rounded-full bg-slate-100 px-3 py-1.5 font-mono text-xs font-medium text-slate-700">{stage.date}</time>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[.14em] text-red-700">{stage.label}</span>
+              </div>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">{stage.title}</h3>
+              <p className="mt-3 leading-7 text-slate-600">{stage.description}</p>
             </div>
           </li>
         ))}
       </ol>
+      <div className="mt-12 border-t border-slate-200 pt-10 md:mt-16 md:pt-12">
+        <ProjectCards />
+      </div>
+      <BlogTopics />
     </section>
   );
 }

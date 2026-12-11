@@ -4,88 +4,119 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
+import { useEffect, useState } from "react";
+
+const HERO_ROLE = "Kỹ sư thiết bị y tế";
+
+function TypedRole() {
+  const reduceMotion = useReducedMotion();
+  const [visibleText, setVisibleText] = useState(reduceMotion ? HERO_ROLE : "");
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setVisibleText(HERO_ROLE);
+      return undefined;
+    }
+
+    let characterIndex = 0;
+    let deleting = false;
+    let timeoutId;
+
+    const tick = () => {
+      if (!deleting) {
+        characterIndex += 1;
+        setVisibleText(HERO_ROLE.slice(0, characterIndex));
+        if (characterIndex === HERO_ROLE.length) {
+          deleting = true;
+          timeoutId = window.setTimeout(tick, 1500);
+          return;
+        }
+      } else {
+        characterIndex -= 1;
+        setVisibleText(HERO_ROLE.slice(0, characterIndex));
+        if (characterIndex === 0) {
+          deleting = false;
+          timeoutId = window.setTimeout(tick, 450);
+          return;
+        }
+      }
+
+      timeoutId = window.setTimeout(tick, deleting ? 42 : 88);
+    };
+
+    timeoutId = window.setTimeout(tick, 500);
+    return () => window.clearTimeout(timeoutId);
+  }, [reduceMotion]);
+
+  return <span aria-hidden="true">{visibleText}</span>;
+}
 
 function PortraitCard() {
   const reduceMotion = useReducedMotion();
-  const tiltX = useSpring(useMotionValue(0), {
-    stiffness: 130,
-    damping: 18,
-    mass: 0.5,
-  });
-  const tiltY = useSpring(useMotionValue(0), {
-    stiffness: 130,
-    damping: 18,
-    mass: 0.5,
-  });
+  const rotateX = useSpring(useMotionValue(0), { stiffness: 120, damping: 20 });
+  const rotateY = useSpring(useMotionValue(0), { stiffness: 120, damping: 20 });
 
   const handlePointerMove = (event) => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || reduceMotion) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    tiltX.set(y * -5);
-    tiltY.set(x * 6);
+    rotateX.set(((event.clientY - bounds.top) / bounds.height - 0.5) * -4);
+    rotateY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 5);
   };
 
   const resetTilt = () => {
-    tiltX.set(0);
-    tiltY.set(0);
+    rotateX.set(0);
+    rotateY.set(0);
   };
 
   return (
-    <div
-      className="hero-art relative mx-auto grid min-h-[390px] w-full max-w-[500px] place-items-center [perspective:1100px] lg:min-h-[470px]"
-      aria-label="Chân dung Nguyễn Xuân Thuỷ, kỹ sư chẩn đoán hình ảnh tại Vietmed"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={resetTilt}
-    >
-      <div className="absolute size-[82%] rounded-full bg-red-100 blur-3xl" />
+    <div className="hero-art relative mx-auto grid min-h-[430px] w-full max-w-[520px] place-items-center [perspective:1100px] sm:min-h-[560px] lg:min-h-[680px]">
       <motion.div
-        className="relative aspect-[.82] w-[min(82%,380px)] overflow-hidden rounded-[30px] border border-red-100 bg-white shadow-[0_28px_80px_rgba(127,29,29,.13)]"
-        style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1100 }}
+        className="hero-portrait relative aspect-[.76] w-[min(76%,390px)] overflow-hidden rounded-[30px] border border-white/15 bg-slate-950 shadow-2xl shadow-black/40 sm:w-[min(74%,430px)]"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetTilt}
+        style={{ rotateX, rotateY, transformPerspective: 1100 }}
       >
         <img
-          className="absolute inset-0 h-full w-full object-cover object-[center_38%]"
+          className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
           src="/images/avt.png"
-          alt="Chân dung kỹ sư Nguyễn Xuân Thuỷ"
+          alt="Chân dung Nguyễn Xuân Thuỷ"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/15" />
-        <div className="absolute left-5 top-5 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.12em] text-red-800 shadow-sm backdrop-blur sm:left-6 sm:top-6 sm:text-xs">
-          Vietmed · Hà Nội
-        </div>
-        <div className="absolute inset-x-5 bottom-5 text-white sm:inset-x-6 sm:bottom-6">
-          <span className="text-xs text-white/80">
-            Kỹ sư Chẩn đoán hình ảnh
-          </span>
-          <strong className="mt-1 block text-xl font-semibold sm:text-2xl">
-            Nguyễn Xuân Thuỷ
-          </strong>
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/15 to-slate-950/20" />
+        <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[.14em] text-white/90 backdrop-blur-md sm:left-6 sm:top-6">
+          <span className="size-1.5 rounded-full bg-red-400 shadow-[0_0_12px_rgba(248,113,113,.9)]" />
+          Vietmed · Hà Nội 🇻🇳
         </div>
       </motion.div>
+
       <motion.div
-        className="absolute bottom-7 left-0 flex items-center gap-3 rounded-2xl border border-red-100 bg-white p-2.5 shadow-[0_14px_40px_rgba(127,29,29,.12)] sm:-left-3 sm:bottom-12"
-        animate={reduceMotion ? false : { y: [0, -6, 0] }}
-        transition={
-          reduceMotion
-            ? undefined
-            : { duration: 5, repeat: Infinity, ease: "easeInOut" }
-        }
+        className="hero-code-panel absolute bottom-10 left-0 z-10 hidden max-w-[285px] rounded-2xl border border-white/15 bg-[#0a0e13]/90 p-4 shadow-xl backdrop-blur-xl sm:block lg:bottom-16 lg:left-[-18px]"
+        animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
+        transition={reduceMotion ? undefined : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
-        <img
-          className="h-14 w-16 rounded-xl object-cover object-[center_58%]"
-          src="/images/alpinion-xcube-90.jpg"
-          alt="Thiết bị chẩn đoán hình ảnh"
-        />
-        <span className="pr-2">
-          <strong className="block text-xs text-slate-900">
-            Chẩn đoán hình ảnh
-          </strong>
-          <small className="text-[11px] text-slate-500">
-            Kỹ thuật thiết bị y tế
-          </small>
-        </span>
+        <div className="mb-3 flex items-center gap-1.5" aria-hidden="true">
+          <span className="size-2 rounded-full bg-red-400" />
+          <span className="size-2 rounded-full bg-amber-300" />
+          <span className="size-2 rounded-full bg-emerald-400" />
+        </div>
+        <pre className="font-mono text-[11px] leading-5 text-slate-300"><span className="text-red-300">const</span> profile = {"{\n"}  role: <span className="text-emerald-300">"Medical Engineer"</span>,{"\n"}  focus: <span className="text-emerald-300">"Diagnostic Imaging"</span>,{"\n"}  base: <span className="text-emerald-300">"Ha Noi"</span>{"\n"}{"}"}</pre>
       </motion.div>
+
+      <div className="hero-open-badge absolute bottom-2 right-0 z-10 flex items-center gap-3 rounded-2xl border border-white/15 bg-black/70 px-4 py-3 shadow-xl backdrop-blur-xl sm:bottom-8 sm:right-[-8px] sm:px-5 sm:py-4">
+        <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl" aria-hidden="true">
+          <img
+            className="size-9 object-contain p-1"
+            src="/favicon.svg"
+            alt=""
+            loading="lazy"
+          />
+        </span>
+        <span>
+          <strong className="block text-xs font-semibold text-white">Thiết bị y tế</strong>
+          <small className="mt-0.5 block text-[10px] text-slate-400">Học hỏi · Khám phá · Phát triển</small>
+        </span>
+        <span className="ml-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300">Vietmed</span>
+      </div>
     </div>
   );
 }
@@ -95,62 +126,44 @@ export default function HeroSection() {
     <section
       id="home"
       aria-label="Giới thiệu báo cáo"
-      className="relative mx-auto grid min-h-[680px] max-w-[1160px] scroll-mt-28 grid-cols-1 items-center gap-8 px-4 py-16 lg:grid-cols-[1.07fr_.93fr] lg:gap-[72px] lg:py-20"
+      className="portfolio-hero relative isolate mx-auto grid min-h-[720px] max-w-[1160px] scroll-mt-28 grid-cols-1 items-center gap-8 px-4 py-14 text-slate-950 sm:py-16 lg:min-h-[calc(100dvh-76px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:items-start lg:pt-10 lg:pb-0"
     >
-      <div className="pointer-events-none absolute -left-48 top-24 size-96 rounded-full bg-red-50 blur-3xl" />
-      <div className="hero-copy relative">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-red-100 bg-red-50/80 px-3.5 py-2 text-xs font-semibold uppercase tracking-[.12em] text-red-800">
-          <span className="size-2 rounded-full bg-red-700" />
-          01 / Personal development report · 2025–2026
+      <div className="hero-copy relative z-10 py-4 lg:py-0">
+        <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/75 px-4 py-2.5 text-xs text-slate-600 shadow-[0_8px_28px_rgba(22,50,79,.08)] backdrop-blur-md">
+          <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
+          <span className="font-medium">Kỹ sư Chẩn đoán hình ảnh</span>
+          <span className="text-slate-300">|</span>
+          <span>Vietmed · Hà Nội 🇻🇳</span>
         </div>
-        <h1 className="mt-6 max-w-3xl text-[clamp(2.8rem,6.6vw,5rem)] font-semibold leading-[.99] tracking-[-.065em] text-slate-950">
-          Nguyễn Xuân
-          <br />
-          <span className="text-red-700">Thuỷ.</span>
+
+        <p className="mt-12 font-mono text-sm tracking-[.12em] text-vietmed-700 sm:mt-14">XIN CHÀO, TÔI LÀ</p>
+        <h1 className="mt-3 max-w-3xl text-[clamp(3rem,4.4vw,4.5rem)] font-semibold leading-[.98] tracking-[-.065em] text-slate-950">
+          Nguyễn Xuân <span className="hero-name-accent">Thuỷ</span>
         </h1>
-        <p className="mt-5 text-lg font-medium text-slate-700 sm:text-xl">
-          Báo cáo tổng kết học việc – thử việc
+        <p className="hero-terminal mt-6 font-mono text-lg text-slate-600 sm:text-xl" aria-label={HERO_ROLE}>
+          <span className="text-vietmed-700" aria-hidden="true">&gt;</span> <TypedRole />
         </p>
-        <p className="mt-2 text-sm font-medium text-slate-500">
-          Kỹ sư Chẩn đoán hình ảnh · Vietmed · Hà Nội
+        <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+          Tôi đang xây dựng chuyên môn về thiết bị y tế tại Vietmed, kết hợp nền tảng công nghệ thông tin với trải nghiệm thực tế trong lĩnh vực chẩn đoán hình ảnh.
         </p>
-        <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600">
-          Trong một năm qua tại Vietmed, tôi từng bước xây dựng nền tảng chuyên
-          môn về thiết bị y tế — từ tìm hiểu nguyên lý, cấu tạo, chức năng đến
-          tiếp cận quy trình vận hành và trải nghiệm thực tế. Mỗi kiến thức và
-          trải nghiệm đều là một bước tích lũy, giúp tôi hoàn thiện tư duy kỹ
-          thuật và trưởng thành hơn trên hành trình nghề nghiệp.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-red-700 px-5 font-semibold text-white shadow-md shadow-red-900/10 transition hover:-translate-y-0.5 hover:bg-red-800"
-            href="#journey"
-          >
-            Khám phá hành trình <span aria-hidden="true">↘</span>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a className="hero-primary-button inline-flex min-h-12 items-center gap-3 rounded-full px-6 font-semibold text-slate-950 transition hover:-translate-y-0.5" href="#journey">
+            Khám phá hành trình <span aria-hidden="true">↗</span>
           </a>
-          <a
-            className="inline-flex min-h-12 items-center rounded-full border border-slate-300 px-5 font-semibold text-slate-800 transition hover:border-red-200 hover:bg-red-50 hover:text-red-800"
-            href="#products"
-          >
-            Tìm hiểu sản phẩm
+          <a className="inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-300 bg-white/70 px-6 font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white" href="#products">
+            Tìm hiểu thiết bị <span aria-hidden="true">↓</span>
           </a>
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[.13em] text-slate-500 sm:gap-3">
-          <span>LEARN</span>
-          <span className="text-red-500">/</span>
-          <span>EXPLORE</span>
-          <span className="text-red-500">/</span>
-          <span>GROW</span>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[.13em] text-slate-500 sm:gap-3">
-          <span>HỌC HỎI</span>
-          <span className="text-red-500">/</span>
-          <span>KHÁM PHÁ</span>
-          <span className="text-red-500">/</span>
-          <span>PHÁT TRIỂN</span>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[.18em] text-slate-500 sm:mt-14">
+          <span>Thiết bị y tế</span><span className="text-vietmed-500">/</span>
+          <span>Chẩn đoán hình ảnh</span><span className="text-vietmed-500">/</span>
+          <span>Vietmed</span>
         </div>
       </div>
       <PortraitCard />
+      <span className="hero-scroll-cue pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 font-mono text-[9px] uppercase tracking-[.3em] text-slate-500 lg:block">Cuộn để khám phá <span className="mt-2 block text-center text-base">↓</span></span>
     </section>
   );
 }

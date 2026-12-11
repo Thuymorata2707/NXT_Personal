@@ -1,24 +1,98 @@
+import { aboutProfile } from "../data/aboutProfile.js";
 import SectionHeading from "../components/SectionHeading.jsx";
+
+function ProfileLabel({ children }) {
+  return (
+    <span className="font-mono text-[10px] font-semibold uppercase tracking-[.16em] text-red-700">
+      {children}
+    </span>
+  );
+}
 
 export default function AboutSection() {
   return (
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="about">
       <div data-reveal>
-        <SectionHeading kicker="02 / About me" description="Nguyễn Xuân Thuỷ · Kỹ sư Chẩn đoán hình ảnh · Vietmed, Hà Nội · Giai đoạn học việc và thử việc 2025–2026.">
-          Hiểu hệ thống.<br />Học từ hiện trường.
+        <SectionHeading
+          kicker="Giới thiệu bản thân"
+          description="Từ nền tảng công nghệ thông tin đến hành trình tìm hiểu, triển khai và hỗ trợ thiết bị y tế."
+        >
+          Hồ sơ cá nhân.
+          <br />
+          <span className="text-red-700">Hành trình kỹ thuật.</span>
         </SectionHeading>
       </div>
-      <div className="grid gap-5 md:grid-cols-[.82fr_1.18fr]" data-reveal>
-        <div className="flex min-h-60 flex-col justify-between rounded-3xl border border-red-100 bg-red-50/70 p-7">
-          <p className="text-2xl leading-snug tracking-tight text-slate-900 sm:text-3xl">“Quan sát cấu trúc. Nắm quy trình. Học từ trải nghiệm thực tế.”</p>
-          <span className="mt-8 block text-sm font-medium text-slate-500">Nguyễn Xuân Thuỷ · Vietmed</span>
+
+      <div className="about-profile-layout" data-reveal>
+        <figure className="about-profile-photo">
+          <div className="about-profile-image-wrap relative aspect-[4/5] h-full w-full overflow-hidden rounded-[1.75rem] bg-slate-100">
+            <img
+              className="about-profile-image absolute inset-0 h-full w-full object-cover object-[center_36%]"
+              src={aboutProfile.portrait}
+              alt={`Chân dung ${aboutProfile.name}`}
+              loading="lazy"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent px-5 pb-5 pt-16 text-white sm:px-6 sm:pb-6">
+              <strong className="block text-2xl font-semibold tracking-tight sm:text-3xl">{aboutProfile.name}</strong>
+              <span className="mt-1 block text-sm text-white/80">{aboutProfile.role}</span>
+              <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/35 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[.14em] text-white/90 backdrop-blur">
+                <span className="size-1.5 rounded-full bg-emerald-400" />{aboutProfile.location}
+              </span>
+            </figcaption>
+          </div>
+        </figure>
+
+        <div className="about-profile-copy">
+          <article>
+            <ProfileLabel>Giới thiệu</ProfileLabel>
+            <h3 className="mt-3 max-w-3xl text-2xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+              Công nghệ thông tin là nền tảng để tôi tiếp cận kỹ thuật y tế có hệ thống.
+            </h3>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+              {aboutProfile.introduction}
+            </p>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+              Tôi quan tâm đến việc tìm hiểu cấu tạo, nguyên lý và quy trình vận hành thiết bị, đồng thời ứng dụng công nghệ để hỗ trợ công việc kỹ thuật.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {aboutProfile.focus.map((item) => (
+                <span className="rounded-full border border-red-100 bg-red-50/70 px-3.5 py-2 text-xs font-medium text-red-900" key={item}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </article>
+
         </div>
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 text-slate-600 shadow-sm">
-          <p>Tôi quan tâm đến cách các thành phần kết nối thành một hệ thống và cách quy trình giúp thiết bị được triển khai hiệu quả. Cách nhìn có cấu trúc này định hình hành trình học kỹ thuật của tôi tại Vietmed.</p>
-          <p className="mt-4">Từ việc tìm hiểu sản phẩm và quy trình hàng hóa đến hỗ trợ các anh kỹ thuật trong những chuyến lắp đặt, tôi đang tích lũy kiến thức về thiết bị chẩn đoán hình ảnh và VLTL–PHCN.</p>
-          <p className="mt-4 font-medium text-red-800">Tốt nghiệp loại Giỏi · Tháng 04/2025</p>
-          <div className="mt-5 rounded-2xl bg-slate-50 p-4"><span className="text-xs font-semibold uppercase tracking-[.12em] text-red-700">Mục tiêu ban đầu</span><p className="mt-2 text-sm leading-6 text-slate-600">Làm quen với sản phẩm và quy trình Vietmed, sau đó từng bước tích lũy trải nghiệm trong công việc kỹ thuật.</p></div>
-        </div>
+      </div>
+
+      <div className="mt-5 border-y border-slate-200 py-5" data-reveal>
+            <article>
+              <ProfileLabel>Thế mạnh</ProfileLabel>
+              <ul className="mt-3 grid gap-3 text-sm leading-6 text-slate-600 md:grid-cols-3">
+                {aboutProfile.strengths.map((item) => <li className="flex gap-2" key={item}><span className="text-red-700">•</span><span>{item}</span></li>)}
+              </ul>
+            </article>
+      </div>
+
+      <div className="mt-5" data-reveal>
+        <a className="inline-flex items-center gap-2 font-semibold text-red-800 transition hover:text-red-950" href="#journey">
+          Xem hành trình công việc <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div className="mt-5 grid gap-5 border-t border-slate-200 pt-5 md:grid-cols-2" data-reveal>
+        <article>
+          <ProfileLabel>Hướng quan tâm</ProfileLabel>
+          <p className="mt-3 text-sm leading-6 text-slate-600">{aboutProfile.interests}</p>
+        </article>
+        <article>
+          <ProfileLabel>Kết nối</ProfileLabel>
+          <p className="mt-3 text-sm leading-6 text-slate-600">Trao đổi về chuyên môn, thiết bị y tế và hành trình làm việc.</p>
+          <a className="mt-4 inline-flex items-center gap-2 font-semibold text-red-800 transition hover:text-red-950" href="#contact">
+            Thông tin liên hệ <span aria-hidden="true">↗</span>
+          </a>
+        </article>
       </div>
     </section>
   );

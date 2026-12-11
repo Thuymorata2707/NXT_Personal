@@ -1,38 +1,151 @@
-import { companyFacts } from "../data/portfolio.js";
+import { companyBrands, companyFacts, companyPhoto, hospitalPartners, vietmedLogo } from "../data/portfolio.js";
 import SectionHeading from "../components/SectionHeading.jsx";
 
 const sources = [
   ["Giới thiệu Vietmed", "https://vietmed.vn/pages/about-us"],
-  ["Sản phẩm Alpinion", "https://vietmed.vn/collections/alpinion"],
+  ["Danh mục sản phẩm", "https://vietmed.vn/collections/all"],
 ];
 
 export default function CompanyOverviewSection() {
   return (
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="vietmed">
       <div data-reveal>
-        <SectionHeading kicker="03 / About Vietmed" description="Một bức tranh khái quát về môi trường làm việc và các nhóm giải pháp y tế mà tôi đang tìm hiểu.">
-          Vietmed trong hệ sinh thái<br />thiết bị y tế.
+        <SectionHeading
+          kicker="Môi trường làm việc"
+          description="Không gian Vietmed Hà Nội và những trải nghiệm đã mở đầu hành trình của tôi tại công ty."
+        >
+          Môi trường làm việc<br />
+          tại Vietmed.
         </SectionHeading>
       </div>
-      <div className="grid gap-5 lg:grid-cols-[.85fr_1.15fr]" data-reveal>
-        <article className="rounded-3xl bg-red-700 p-7 text-white sm:p-9">
-          <span className="font-mono text-xs tracking-[.16em] text-red-100">VIETNAM MEDICAL EQUIPMENT & TECHNOLOGY</span>
-          <h3 className="mt-5 text-2xl font-semibold leading-snug tracking-tight">Công ty TNHH Thiết bị và Công nghệ Y tế Việt Nam</h3>
-          <p className="mt-4 leading-7 text-red-50">Vietmed hoạt động trong lĩnh vực thiết bị y tế, kết nối sản phẩm, giải pháp và hỗ trợ kỹ thuật cho cơ sở y tế.</p>
-          <p className="mt-4 border-l border-white/40 pl-3 text-sm leading-6 text-red-100">Thông tin giới thiệu trên Vietmed.vn cho biết doanh nghiệp có lịch sử hoạt động hơn 20 năm.</p>
-          <div className="mt-7 flex flex-wrap gap-2">
-            {sources.map(([label, href]) => <a className="rounded-full border border-white/30 px-4 py-2 text-sm font-medium transition hover:bg-white/10" href={href} target="_blank" rel="noreferrer" key={label}>{label} ↗</a>)}
+
+      <div className="grid items-start gap-6 lg:grid-cols-[.72fr_1.28fr]" data-reveal>
+        <figure className="overflow-hidden rounded-[28px] border border-slate-200 bg-slate-50 shadow-sm">
+          <img
+            className="block h-auto w-full"
+            src={companyPhoto.src}
+            alt={companyPhoto.alt}
+            loading="lazy"
+          />
+          <figcaption className="border-t border-slate-200 bg-white px-5 py-4">
+            <span className="block font-mono text-[10px] uppercase tracking-[.16em] text-red-700">
+              Vietmed · Hà Nội
+            </span>
+            <span className="mt-1 block text-sm text-slate-600">
+              Trụ sở và Trung tâm Dịch vụ kỹ thuật
+            </span>
+          </figcaption>
+        </figure>
+
+        <div className="space-y-7">
+          <article className="company-profile-panel rounded-[28px] border border-slate-200 border-l-[5px] border-l-vietmed-700 bg-vietmed-50 p-7 sm:p-9">
+            <div className="flex items-start justify-between gap-4">
+              <span className="pt-2 font-mono text-[11px] font-semibold tracking-[.16em] text-vietmed-800">
+                VIETNAM MEDICAL EQUIPMENT & TECHNOLOGY
+              </span>
+              <img className="w-24 shrink-0 rounded-lg bg-white p-2 sm:w-32" src={vietmedLogo} alt="Vietmed" loading="lazy" />
+            </div>
+            <h3 className="mt-5 max-w-2xl text-2xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-[28px]">
+              Công ty TNHH Thiết bị và Công nghệ Y tế Việt Nam
+            </h3>
+            <p className="mt-4 max-w-2xl leading-7 text-slate-600">
+              Thành lập ngày 17 tháng 6 năm 2005 tại Hà Nội, Vietmed hoạt động
+              trong lĩnh vực thiết bị và công nghệ y tế. Trải qua hơn 20 năm,
+              công ty xây dựng môi trường làm việc chuyên nghiệp, tin cậy cùng
+              danh mục sản phẩm phân phối đa dạng.
+            </p>
+            <div className="mt-7 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-[.8fr_1.2fr] sm:gap-8">
+              <div className="flex items-baseline gap-3">
+                <span className="text-2xl font-semibold tracking-tight text-red-700">2005</span>
+                <span className="text-sm text-slate-600">Thành lập tại Hà Nội</span>
+              </div>
+              <div>
+                <span className="block font-mono text-[10px] uppercase tracking-[.14em] text-slate-500">Hệ thống quản lý</span>
+                <span className="mt-1 block text-sm font-semibold text-slate-900">ISO 9001:2015 <span className="px-1 text-red-700">·</span> ISO 13485</span>
+              </div>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {sources.map(([label, href]) => (
+                <a
+                  className="rounded-full border border-red-700/30 px-4 py-2 text-sm font-medium text-red-800 transition hover:border-red-700 hover:bg-red-50"
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  key={label}
+                >
+                  {label} ↗
+                </a>
+              ))}
+            </div>
+          </article>
+
+          <div className="grid gap-x-8 sm:grid-cols-2">
+            {companyFacts.map((fact) => (
+              <article className="grid grid-cols-[minmax(92px,.72fr)_minmax(0,1.28fr)] items-baseline gap-3 border-b border-slate-200 py-4" key={fact.label}>
+                <h4 className="text-[11px] font-semibold uppercase tracking-[.08em] text-red-800">{fact.label}</h4>
+                <p className="text-sm leading-6 text-slate-600">{fact.value}</p>
+              </article>
+            ))}
           </div>
-          <p className="mt-5 text-xs text-red-100">Thông tin khái quát tham khảo từ các trang giới thiệu và danh mục Vietmed.vn.</p>
-        </article>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {companyFacts.map((fact, index) => <article className="flex min-h-48 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" key={fact.label}>
-            <span className="font-mono text-xs text-red-700">0{index + 1} / VIETMED</span>
-            <div><h3 className="font-semibold text-slate-950">{fact.label}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{fact.value}</p></div>
-          </article>)}
-          <div className="rounded-3xl border border-red-100 bg-red-50/70 p-6 sm:col-span-3">
-            <p className="text-sm font-semibold text-red-800">Các thương hiệu, nhóm sản phẩm đang được tìm hiểu</p>
-            <div className="mt-4 flex flex-wrap gap-2">{["Alpinion · Siêu âm", "SonoScape · Nội soi", "Mindray · Xét nghiệm", "Fujirebio · Miễn dịch", "Minato · VLTL–PHCN"].map((brand) => <span className="rounded-full border border-red-100 bg-white px-3 py-2 text-sm text-slate-700" key={brand}>{brand}</span>)}</div>
+
+          <div className="border-t border-slate-200 pt-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h3 className="mt-1 text-lg font-semibold tracking-tight text-slate-950">
+                  Vietmed và thương hiệu sản phẩm
+                </h3>
+              </div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+              <a
+                className="flex min-h-[100px] items-center justify-center rounded-lg bg-white px-3 py-3 transition hover:bg-red-50/40"
+                href="https://vietmed.vn/pages/about-us"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Vietmed"
+              >
+                <img className="max-h-16 max-w-full object-contain" src={vietmedLogo} alt="" loading="lazy" />
+              </a>
+              {companyBrands.map((brand) => (
+                <a
+                  className="flex min-h-[100px] items-center justify-center rounded-lg bg-white px-3 py-3 transition hover:bg-red-50/40"
+                  href={brand.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${brand.name} · ${brand.focus} · xem trên Vietmed.vn`}
+                  key={brand.name}
+                >
+                  <img
+                    className="max-h-16 max-w-full object-contain"
+                    src={brand.logo}
+                    alt=""
+                    loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.hidden = true;
+                    }}
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-slate-200 pt-5">
+            <h3 className="text-lg font-semibold tracking-tight text-slate-950">Bệnh viện và cơ sở y tế</h3>
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5">
+              {hospitalPartners.map((hospital) => (
+                <a
+                  className="flex min-h-[100px] items-center justify-center rounded-lg bg-white px-3 py-3 transition hover:bg-red-50/40"
+                  href="https://vietmed.vn/pages/about-us"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${hospital.name} · khách hàng Vietmed`}
+                  key={hospital.name}
+                >
+                  <img className="max-h-16 max-w-full object-contain" src={hospital.logo} alt="" loading="lazy" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

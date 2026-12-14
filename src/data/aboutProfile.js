@@ -2,7 +2,7 @@ export const aboutProfile = {
   name: "Nguyễn Xuân Thuỷ",
   role: "Kỹ sư Chẩn đoán hình ảnh",
   location: "Vietmed · Hà Nội",
-  portrait: "/images/IMG_2229.JPG",
+  portrait: "/images/avt_777.jpeg",
   introduction:
     "Tại Vietmed, tôi đang từng bước xây dựng chuyên môn về thiết bị y tế. Nền tảng công nghệ thông tin giúp tôi tiếp cận công việc có hệ thống: tìm hiểu cấu tạo, nguyên lý, quy trình vận hành và cách công nghệ hỗ trợ hoạt động kỹ thuật.",
   focus: [

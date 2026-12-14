@@ -1,4 +1,4 @@
-import { workTimeline } from "../data/portfolio.js";
+import { journeyGallery, workTimeline } from "../data/portfolio.js";
 import { ProjectCards } from "./07-ProjectsSection.jsx";
 import { BlogTopics } from "./13-TechnicalBlogSection.jsx";
 
@@ -32,6 +32,22 @@ export default function WorkTimeline() {
           </li>
         ))}
       </ol>
+      <div className="mt-12 border-t border-slate-200 pt-10 md:mt-16 md:pt-12" data-reveal>
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[.17em] text-red-700">Hình ảnh thực tế</p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Một vài khoảnh khắc trong quá trình</h3>
+          </div>
+          <span className="text-sm text-slate-500">Công việc · Học tập · Lắp đặt</span>
+        </div>
+        <div className="columns-2 gap-3 sm:columns-3 lg:columns-4">
+          {journeyGallery.map((image, imageIndex) => (
+            <figure className="mb-3 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-slate-200 bg-slate-100" key={`journey-photo-${imageIndex}`}>
+              <img className="h-auto w-full" src={image.src} alt={image.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </div>
       <div className="mt-12 border-t border-slate-200 pt-10 md:mt-16 md:pt-12">
         <ProjectCards />
       </div>

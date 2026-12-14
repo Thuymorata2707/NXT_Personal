@@ -84,13 +84,33 @@ export const installationImages = [
   },
 ];
 
+// Thay src ở các vị trí trống bằng đường dẫn ảnh trong public/.
+export const journeyGallery = [
+  ...[
+    "0A295700-702D-4FE6-8153-1B8F183B2375_1_105_c.jpeg",
+    "525E7714-D729-4F19-A1A3-D3673034E031_4_5005_c.jpeg",
+    "5682B2EF-C310-492E-A06E-414E6015B958_1_105_c.jpeg",
+    "678F70BA-4AA9-4E09-B599-B312E472FF9E_4_5005_c.jpeg",
+    "68D077A8-A161-47AF-9844-A4DC54383F34_1_105_c.jpeg",
+    "89B1056D-1DEB-4042-8F64-94899A77E1B3_4_5005_c.jpeg",
+    "92929813-5BB1-4ACC-B60E-DFAE880B10F2_1_105_c.jpeg",
+    "9E215633-FB37-439E-9889-701EDC99220C_4_5005_c.jpeg",
+    "A361BAF6-11CB-447F-B40C-C1853A0317C5_4_5005_c.jpeg",
+    "D88F5CA4-191E-4586-93F3-D844CF48D9E5_4_5005_c.jpeg",
+    "E65EE9E7-CA50-49FA-A0CF-D0D5194A8408_1_105_c.jpeg",
+    "F25070DE-33D5-4C2A-90A3-A873F66AD672_1_105_c.jpeg",
+  ].map((file, index) => ({
+    src: `/images/${file}`,
+    alt: `Ảnh quá trình ${index + 1}`,
+  })),
+  ...installationImages.map((image) => ({
+    src: image.src,
+    alt: image.alt,
+    caption: image.title,
+  })),
+];
+
 export const workTimeline = [
-  {
-    date: "04/2025",
-    label: "Tốt nghiệp",
-    title: "Tốt nghiệp loại Giỏi",
-    description: "Hoàn thành chương trình đào tạo và nhận bằng tốt nghiệp loại Giỏi.",
-  },
   {
     date: "12/2025",
     label: "Phòng Hành chính",
@@ -103,6 +123,12 @@ export const workTimeline = [
     title: "Học việc và đi cùng các anh kỹ thuật",
     description:
       "Hỗ trợ các chuyến lắp đặt, tìm hiểu thêm về sản phẩm và quy trình triển khai; tích lũy kinh nghiệm thực tế tại cơ sở y tế.",
+  },
+  {
+    date: "04/2026",
+    label: "Tốt nghiệp",
+    title: "Tốt nghiệp loại Giỏi",
+    description: "Hoàn thành chương trình đào tạo và nhận bằng tốt nghiệp loại Giỏi.",
   },
   {
     date: "11–12/2026",

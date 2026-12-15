@@ -8,11 +8,11 @@ const sources = [
 
 export default function CompanyOverviewSection() {
   return (
-    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="vietmed">
+    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="vietmed">
       <div data-reveal>
         <SectionHeading
           kicker="Môi trường làm việc"
-          description="Không gian Vietmed Hà Nội và những trải nghiệm đã mở đầu hành trình của tôi tại công ty."
+          description="Tìm hiểu về Vietmed và môi trường nơi tôi bắt đầu hành trình kỹ thuật thiết bị y tế."
         >
           Môi trường làm việc<br />
           tại Vietmed.
@@ -49,10 +49,10 @@ export default function CompanyOverviewSection() {
               Công ty TNHH Thiết bị và Công nghệ Y tế Việt Nam
             </h3>
             <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-              Thành lập ngày 17 tháng 6 năm 2005 tại Hà Nội, Vietmed hoạt động
-              trong lĩnh vực thiết bị và công nghệ y tế. Trải qua hơn 20 năm,
-              công ty xây dựng môi trường làm việc chuyên nghiệp, tin cậy cùng
-              danh mục sản phẩm phân phối đa dạng.
+              Thành lập tại Hà Nội ngày 17 tháng 6 năm 2005, Vietmed hoạt động
+              trong lĩnh vực thiết bị và công nghệ y tế. Công ty phân phối nhiều
+              dòng thiết bị phục vụ chẩn đoán hình ảnh, nội soi, xét nghiệm và
+              phục hồi chức năng.
             </p>
             <div className="mt-7 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-[.8fr_1.2fr] sm:gap-8">
               <div className="flex items-baseline gap-3">

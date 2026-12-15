@@ -11,13 +11,13 @@ function ProfileLabel({ children }) {
 
 export default function AboutSection() {
   return (
-    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="about">
+    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="about">
       <div data-reveal>
         <SectionHeading
           kicker="Giới thiệu bản thân"
-          description="Từ nền tảng công nghệ thông tin đến hành trình tìm hiểu, triển khai và hỗ trợ thiết bị y tế."
+          description="Từ nền tảng công nghệ thông tin đến công việc tìm hiểu, triển khai và hỗ trợ thiết bị y tế."
         >
-          Hồ sơ cá nhân.
+              Hồ sơ của tôi.
           <br />
           <span className="text-red-700">Hành trình kỹ thuật.</span>
         </SectionHeading>
@@ -46,13 +46,13 @@ export default function AboutSection() {
           <article>
             <ProfileLabel>Giới thiệu</ProfileLabel>
             <h3 className="mt-3 max-w-3xl text-2xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
-              Công nghệ thông tin là nền tảng để tôi tiếp cận kỹ thuật y tế có hệ thống.
+              Nền tảng công nghệ thông tin giúp tôi tiếp cận kỹ thuật y tế một cách hệ thống.
             </h3>
             <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
               {aboutProfile.introduction}
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
-              Tôi quan tâm đến việc tìm hiểu cấu tạo, nguyên lý và quy trình vận hành thiết bị, đồng thời ứng dụng công nghệ để hỗ trợ công việc kỹ thuật.
+              Tôi tập trung tìm hiểu cấu tạo, nguyên lý và quy trình vận hành thiết bị, đồng thời tìm cách ứng dụng công nghệ vào công việc kỹ thuật.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {aboutProfile.focus.map((item) => (
@@ -77,7 +77,7 @@ export default function AboutSection() {
 
       <div className="mt-5" data-reveal>
         <a className="inline-flex items-center gap-2 font-semibold text-red-800 transition hover:text-red-950" href="#journey">
-          Xem hành trình công việc <span aria-hidden="true">↗</span>
+          Xem hành trình làm việc <span aria-hidden="true">↗</span>
         </a>
       </div>
 
@@ -88,7 +88,7 @@ export default function AboutSection() {
         </article>
         <article>
           <ProfileLabel>Kết nối</ProfileLabel>
-          <p className="mt-3 text-sm leading-6 text-slate-600">Trao đổi về chuyên môn, thiết bị y tế và hành trình làm việc.</p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">Trao đổi về chuyên môn, thiết bị y tế và công việc tại Vietmed.</p>
           <a className="mt-4 inline-flex items-center gap-2 font-semibold text-red-800 transition hover:text-red-950" href="#contact">
             Thông tin liên hệ <span aria-hidden="true">↗</span>
           </a>

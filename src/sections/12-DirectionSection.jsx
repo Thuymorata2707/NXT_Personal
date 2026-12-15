@@ -8,7 +8,7 @@ const stages = [
 
 export default function DirectionSection() {
   return (
-    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="roadmap">
+    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="roadmap">
       <div data-reveal><SectionHeading kicker="12 / Định hướng nghề nghiệp" description="Kế hoạch phát triển trong thời gian tới, gắn với chuyên môn chẩn đoán hình ảnh và yêu cầu công việc tại Vietmed.">Học sâu hơn.<br />Đóng góp vững vàng hơn.</SectionHeading></div>
       <div className="grid gap-4 md:grid-cols-3" data-reveal>
         {stages.map((stage, index) => <article className={`flex min-h-72 flex-col border-t-2 p-6 sm:p-7 ${index === 1 ? "border-vietmed-700 bg-vietmed-50/60" : "border-slate-300 bg-slate-50/70"}`} key={stage.label}>

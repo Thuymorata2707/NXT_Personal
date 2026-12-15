@@ -6,7 +6,7 @@ import {
 } from "motion/react";
 import { useEffect, useState } from "react";
 
-const HERO_ROLE = "Kỹ sư thiết bị y tế";
+const HERO_ROLE = "Thiết bị chẩn đoán hình ảnh";
 
 function TypedRole() {
   const reduceMotion = useReducedMotion();
@@ -99,7 +99,7 @@ function PortraitCard() {
           <span className="size-2 rounded-full bg-amber-300" />
           <span className="size-2 rounded-full bg-emerald-400" />
         </div>
-        <pre className="font-mono text-[11px] leading-5 text-slate-300"><span className="text-red-300">const</span> profile = {"{\n"}  role: <span className="text-emerald-300">"Medical Engineer"</span>,{"\n"}  focus: <span className="text-emerald-300">"Diagnostic Imaging"</span>,{"\n"}  base: <span className="text-emerald-300">"Ha Noi"</span>{"\n"}{"}"}</pre>
+        <pre className="font-mono text-[11px] leading-5 text-slate-300"><span className="text-red-300">const</span> profile = {"{\n"}  role: <span className="text-emerald-300">"Kỹ sư thiết bị y tế"</span>,{"\n"}  focus: <span className="text-emerald-300">"Chẩn đoán hình ảnh"</span>,{"\n"}  base: <span className="text-emerald-300">"Hà Nội"</span>{"\n"}{"}"}</pre>
       </motion.div>
 
       <div className="hero-open-badge absolute bottom-2 right-0 z-10 flex items-center gap-3 rounded-2xl border border-white/15 bg-black/70 px-4 py-3 shadow-xl backdrop-blur-xl sm:bottom-8 sm:right-[-8px] sm:px-5 sm:py-4">
@@ -144,15 +144,15 @@ export default function HeroSection() {
           <span className="text-vietmed-700" aria-hidden="true">&gt;</span> <TypedRole />
         </p>
         <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-          Tôi đang xây dựng chuyên môn về thiết bị y tế tại Vietmed, kết hợp nền tảng công nghệ thông tin với trải nghiệm thực tế trong lĩnh vực chẩn đoán hình ảnh.
+          Tôi đang phát triển chuyên môn về thiết bị y tế tại Vietmed, kết hợp nền tảng công nghệ thông tin với trải nghiệm thực tế trong lĩnh vực chẩn đoán hình ảnh.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a className="hero-primary-button inline-flex min-h-12 items-center gap-3 rounded-full px-6 font-semibold text-slate-950 transition hover:-translate-y-0.5" href="#journey">
-            Khám phá hành trình <span aria-hidden="true">↗</span>
+            Xem hành trình <span aria-hidden="true">↗</span>
           </a>
           <a className="inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-300 bg-white/70 px-6 font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white" href="#products">
-            Tìm hiểu thiết bị <span aria-hidden="true">↓</span>
+            Khám phá thiết bị <span aria-hidden="true">↓</span>
           </a>
         </div>
 

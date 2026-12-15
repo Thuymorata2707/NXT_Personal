@@ -8,7 +8,7 @@ const lessons = [
 
 export default function LessonsSection() {
   return (
-    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="lessons">
+    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="lessons">
       <div data-reveal><SectionHeading kicker="11 / Bài học kinh nghiệm" description="Nhìn lại những điều còn cần hoàn thiện giúp tôi xác định cách học và làm việc tốt hơn.">Nhìn lại để học<br />chắc hơn mỗi ngày.</SectionHeading></div>
       <div className="grid gap-4 md:grid-cols-3" data-reveal>
         {lessons.map((lesson, index) => <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" key={lesson.label}>

@@ -95,7 +95,7 @@ export default function App() {
       <div className="report-canvas min-h-screen text-slate-900">
         <SiteHeader isProductPage />
         <main className="mx-auto grid min-h-[65vh] max-w-3xl place-items-center px-5 text-center">
-          <div><p className="font-mono text-xs uppercase tracking-[.16em] text-vietmed-800">404 / Product page</p><h1 className="mt-4 text-3xl font-semibold">Không tìm thấy trang thiết bị.</h1><a className="mt-6 inline-flex rounded-full bg-vietmed-700 px-5 py-3 font-semibold text-white hover:bg-vietmed-800" href="/#products">Quay lại danh sách sản phẩm</a></div>
+          <div><p className="font-mono text-xs uppercase tracking-[.16em] text-vietmed-800">404 / Không tìm thấy trang</p><h1 className="mt-4 text-3xl font-semibold">Không tìm thấy nhóm thiết bị này.</h1><a className="mt-6 inline-flex rounded-full bg-vietmed-700 px-5 py-3 font-semibold text-white hover:bg-vietmed-800" href="/#products">Quay lại danh sách thiết bị</a></div>
         </main>
         <SiteFooter isProductPage />
       </div>

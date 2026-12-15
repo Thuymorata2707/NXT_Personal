@@ -3,7 +3,7 @@ import { installationImages } from "../data/portfolio.js";
 export default function InstallationGalleryGrid() {
   return (
     <div id="installation-gallery" className="scroll-mt-28 pt-10 md:pt-12">
-      <h3 className="mb-5 text-xl font-semibold tracking-tight text-slate-950">Hình ảnh tại hiện trường</h3>
+      <h3 className="mb-5 text-xl font-semibold tracking-tight text-slate-950">Một số hình ảnh tại hiện trường</h3>
       <div className="grid gap-4 md:grid-cols-3" data-reveal>
         {installationImages.map((photo) => (
           <figure className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" key={photo.src}>

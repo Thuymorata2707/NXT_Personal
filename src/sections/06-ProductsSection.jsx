@@ -4,39 +4,54 @@ import { CapabilityCards } from "./05-CapabilitiesSection.jsx";
 
 export default function ProductsSection() {
   return (
-    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-16 md:py-20" id="capabilities">
+    <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="capabilities">
       <div data-reveal>
-        <SectionHeading kicker="Năng lực chuyên môn" description="Kết hợp kỹ thuật thiết bị y tế với nền tảng công nghệ thông tin và trải nghiệm thực tế tại Vietmed.">
+        <SectionHeading kicker="Năng lực chuyên môn" description="Nền tảng công nghệ thông tin và trải nghiệm tại Vietmed hỗ trợ tôi trong quá trình tìm hiểu thiết bị y tế.">
           Năng lực và nhóm thiết bị.
         </SectionHeading>
       </div>
       <CapabilityCards />
       <div id="products" className="scroll-mt-28 pt-10 md:pt-12">
-        <h3 className="mb-5 text-xl font-semibold tracking-tight text-slate-950">Nhóm sản phẩm đang tìm hiểu</h3>
-        <div className="grid gap-5 lg:grid-cols-2" data-reveal>
-        {productCards.map((product) => (
-          <article className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-200 hover:shadow-xl hover:shadow-red-900/5" key={product.number}>
-            <div className="relative aspect-[1.8] overflow-hidden bg-gradient-to-br from-red-50 via-white to-rose-100">
-              {product.image ? <img className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" src={product.image} alt={product.imageAlt} loading="lazy" /> : <div className="absolute inset-0 flex items-center justify-center"><div className="text-center"><div className="font-mono text-5xl font-light tracking-[-.06em] text-vietmed-200">{product.number.slice(0, 2)}</div><p className="mt-3 text-xs font-medium text-slate-500">Ảnh thiết bị sẽ được bổ sung</p></div><span className="absolute bottom-5 right-6 font-mono text-[10px] uppercase tracking-[.22em] text-vietmed-800/60">Vietmed / Product file</span></div>}
-            </div>
-            <div className="p-6 sm:p-7">
-              <span className="font-mono text-xs font-semibold tracking-[.12em] text-red-700">{product.number}</span>
-              <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-slate-950">{product.title}</h3>
-              <p className="mt-3 leading-7 text-slate-600">{product.description}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {product.tags.map((tag) => <span className="rounded-full border border-red-100 bg-red-50/60 px-3 py-1.5 text-xs font-medium text-red-800" key={tag}>{tag}</span>)}
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <h3 className="text-xl font-semibold tracking-tight text-slate-950">Nhóm sản phẩm đang tìm hiểu</h3>
+          <span className="font-mono text-xs text-slate-500">4 nhóm thiết bị</span>
+        </div>
+        <div className="divide-y divide-slate-200 border-y border-slate-200" data-reveal>
+          {productCards.map((product) => (
+            <article className="grid gap-5 py-6 sm:py-7 md:grid-cols-[5rem_minmax(0,1fr)_13rem] md:items-center md:gap-7" key={product.number}>
+              <div className="flex items-baseline gap-3 md:block">
+                <span className="font-mono text-2xl font-light tracking-tight text-red-700">{product.number.slice(0, 2)}</span>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[.14em] text-slate-500 md:mt-2 md:block">{product.number.split("/")[1]?.trim()}</span>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <a className="inline-flex items-center gap-2 text-sm font-semibold text-red-800 transition hover:gap-3" href={product.path}>
-                  Khám phá chi tiết<span aria-hidden="true">→</span>
-                </a>
-                <a className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-red-800" href={product.sourceHref} target="_blank" rel="noreferrer">
-                  Danh mục Vietmed ↗
-                </a>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h4 className="text-lg font-semibold leading-snug tracking-tight text-slate-950 sm:text-xl">{product.title}</h4>
+                  <span className="text-sm text-slate-500">{product.brand}</span>
+                </div>
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{product.description}</p>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+                  {product.tags.map((tag) => <span className="text-xs leading-5 text-slate-500" key={tag}><span className="mr-1.5 text-red-700">·</span>{tag}</span>)}
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a className="inline-flex items-center gap-2 text-sm font-semibold text-red-800 transition-colors hover:text-red-950" href={product.path}>
+                    Khám phá chi tiết <span aria-hidden="true">→</span>
+                  </a>
+                  <a className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-red-800" href={product.sourceHref} target="_blank" rel="noreferrer">
+                    Danh mục Vietmed ↗
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+              <div className="hidden overflow-hidden rounded-2xl bg-slate-50 md:block">
+                {product.image ? (
+                  <img className="aspect-[4/3] h-full w-full object-cover" src={product.image} alt={product.imageAlt} loading="lazy" />
+                ) : (
+                  <div className="grid aspect-[4/3] place-items-center border border-slate-100 px-4 text-center">
+                    <span className="text-sm font-medium text-slate-500">{product.brand}</span>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

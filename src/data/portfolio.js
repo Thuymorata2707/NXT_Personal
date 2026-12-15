@@ -1,8 +1,8 @@
 export const companyFacts = [
-  { label: "Phong cách làm việc", value: "Chuyên nghiệp · Tin cậy · Uy tín" },
-  { label: "Đội ngũ", value: "Nhiệt tình, chuyên nghiệp và thân thiện" },
+  { label: "Phong cách làm việc", value: "Chuyên nghiệp · Tin cậy" },
+  { label: "Đội ngũ", value: "Nhiệt tình, tận tâm và thân thiện" },
   { label: "Sản phẩm", value: "Danh mục phân phối đa dạng trong lĩnh vực thiết bị y tế" },
-  { label: "Quy trình", value: "Hoạt động theo quy trình hoàn thiện" },
+  { label: "Quy trình", value: "Quy trình vận hành rõ ràng" },
   { label: "Tiêu chuẩn", value: "ISO 9001:2015 · ISO 13485" },
   { label: "Lĩnh vực", value: "Chẩn đoán hình ảnh · Nội soi · Xét nghiệm · VLTL–PHCN" },
 ];
@@ -73,18 +73,17 @@ export const installationImages = [
   {
     src: "/images/installations/xcube-60-support.jpg",
     alt: "Hỗ trợ kỹ sư trong quá trình hướng dẫn sử dụng máy siêu âm Alpinion X-CUBE 60",
-    title: "Đồng hành hướng dẫn sử dụng",
+    title: "Hỗ trợ hướng dẫn sử dụng",
     model: "Alpinion X-CUBE 60",
   },
   {
     src: "/images/installations/xcube-70-support.jpg",
     alt: "Máy siêu âm Alpinion X-CUBE 70 sau khi được lắp đặt tại cơ sở y tế",
-    title: "Làm quen cấu hình thiết bị",
+    title: "Tìm hiểu cấu hình thiết bị",
     model: "Alpinion X-CUBE 70",
   },
 ];
 
-// Thay src ở các vị trí trống bằng đường dẫn ảnh trong public/.
 export const journeyGallery = [
   ...[
     "0A295700-702D-4FE6-8153-1B8F183B2375_1_105_c.jpeg",
@@ -99,10 +98,20 @@ export const journeyGallery = [
     "D88F5CA4-191E-4586-93F3-D844CF48D9E5_4_5005_c.jpeg",
     "E65EE9E7-CA50-49FA-A0CF-D0D5194A8408_1_105_c.jpeg",
     "F25070DE-33D5-4C2A-90A3-A873F66AD672_1_105_c.jpeg",
+    "57E142EC-A04A-4A25-8F16-E7EFFE989EA7_4_5005_c.jpeg",
+    "A85D21C7-660A-4865-A933-0ACEA78077A6_4_5005_c.jpeg",
   ].map((file, index) => ({
     src: `/images/${file}`,
-    alt: `Ảnh quá trình ${index + 1}`,
+    alt: `Khoảnh khắc ${index + 1} trong quá trình làm việc tại Vietmed`,
   })),
+  {
+    src: "/images/academic-achievement-2026.jpeg",
+    alt: "Giấy vinh danh Nguyễn Xuân Thủy là sinh viên giỏi toàn khóa năm 2026 của Trường Đại học Điện lực",
+  },
+  {
+    src: "/images/mobile-xray-community-outreach.jpeg",
+    alt: "Tham gia hỗ trợ hoạt động chụp X-quang lưu động phục vụ người dân tại cộng đồng",
+  },
   ...installationImages.map((image) => ({
     src: image.src,
     alt: image.alt,
@@ -115,36 +124,36 @@ export const workTimeline = [
     date: "12/2025",
     label: "Phòng Hành chính",
     title: "Bắt đầu tìm hiểu hoạt động công ty",
-    description: "Học về danh mục sản phẩm Vietmed, quy trình đóng hàng và các bước tiếp nhận, nhập hàng.",
+    description: "Làm quen với danh mục sản phẩm Vietmed, quy trình đóng gói, tiếp nhận và nhập hàng.",
   },
   {
     date: "03/2026 — 10/2026",
     label: "Phòng Kỹ thuật",
-    title: "Học việc và đi cùng các anh kỹ thuật",
+    title: "Học việc và đồng hành cùng đội Kỹ thuật",
     description:
-      "Hỗ trợ các chuyến lắp đặt, tìm hiểu thêm về sản phẩm và quy trình triển khai; tích lũy kinh nghiệm thực tế tại cơ sở y tế.",
+      "Đồng hành trong các chuyến lắp đặt, tìm hiểu thiết bị và quy trình triển khai, đồng thời tích lũy trải nghiệm tại cơ sở y tế.",
   },
   {
     date: "04/2026",
     label: "Tốt nghiệp",
     title: "Tốt nghiệp loại Giỏi",
-    description: "Hoàn thành chương trình đào tạo và nhận bằng tốt nghiệp loại Giỏi.",
+    description: "Hoàn thành chương trình học và tốt nghiệp loại Giỏi.",
   },
   {
     date: "11–12/2026",
     label: "Thử việc",
     title: "Bắt đầu giai đoạn thử việc",
     description:
-      "Tiếp tục phát triển chuyên môn tại Vietmed và thực hiện các công việc được phân công trong giai đoạn thử việc.",
+      "Tiếp tục phát triển chuyên môn tại Vietmed và đảm nhiệm các công việc được giao trong giai đoạn thử việc.",
   },
 ];
 
 export const sectionNavigation = [
-  { id: "home", label: "Home", icon: "home" },
-  { id: "about", label: "About", icon: "person" },
+  { id: "home", label: "Trang chủ", icon: "home" },
+  { id: "about", label: "Giới thiệu", icon: "person" },
   { id: "vietmed", label: "Vietmed", icon: "building" },
-  { id: "journey", label: "Experience", icon: "timeline" },
-  { id: "capabilities", label: "Skills & Products", icon: "code" },
-  { id: "education", label: "Growth", icon: "book" },
-  { id: "contact", label: "Contact", icon: "mail" },
+  { id: "journey", label: "Hành trình", icon: "timeline" },
+  { id: "capabilities", label: "Thiết bị", icon: "code" },
+  { id: "education", label: "Phát triển", icon: "book" },
+  { id: "contact", label: "Liên hệ", icon: "mail" },
 ];

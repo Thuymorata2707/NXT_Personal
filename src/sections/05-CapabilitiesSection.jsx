@@ -4,21 +4,21 @@ const capabilities = [
     title: "Chẩn đoán hình ảnh",
     category: "Thiết bị y tế",
     description:
-      "Tìm hiểu sản phẩm, cấu hình và quy trình hỗ trợ triển khai các thiết bị chẩn đoán hình ảnh.",
+      "Tìm hiểu các dòng máy, cấu hình và quy trình hỗ trợ triển khai thiết bị chẩn đoán hình ảnh.",
   },
   {
     number: "02",
     title: "Hỗ trợ thiết bị xét nghiệm",
     category: "Hỗ trợ chuyên môn",
     description:
-      "Mở rộng hiểu biết về nhóm thiết bị xét nghiệm và phối hợp trong các công việc liên quan theo phân công.",
+      "Tìm hiểu thêm về thiết bị xét nghiệm và phối hợp thực hiện các công việc liên quan theo phân công.",
   },
   {
     number: "03",
     title: "Web quản lý phòng Kỹ thuật",
     category: "Ứng dụng CNTT",
     description:
-      "Vận dụng nền tảng công nghệ thông tin vào web hỗ trợ quản lý hoạt động của phòng Kỹ thuật Vietmed.",
+      "Ứng dụng nền tảng công nghệ thông tin để hỗ trợ quản lý hoạt động của phòng Kỹ thuật Vietmed.",
   },
 ];
 

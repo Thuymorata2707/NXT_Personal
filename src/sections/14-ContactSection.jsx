@@ -42,7 +42,7 @@ export default function ContactSection() {
         <div className="contact-intro">
           <p className="font-mono text-xs font-semibold uppercase tracking-[.17em] text-red-700">Liên hệ · {aboutProfile.name}</p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-slate-950 sm:text-5xl">
-            Cùng trao đổi<br />về thiết bị y tế.
+            Trao đổi và<br />góp ý cho báo cáo
           </h2>
           <p className="contact-intro__description">
             {aboutProfile.role} · {aboutProfile.location}
@@ -89,17 +89,18 @@ export default function ContactSection() {
             <textarea className="min-h-44 resize-y rounded-xl border border-slate-200 bg-transparent px-4 py-3 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-vietmed-700 focus:ring-2 focus:ring-vietmed-100" name="message" required />
           </label>
           <button className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-vietmed-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-vietmed-800" type="submit">
-            Gửi lời nhắn <span aria-hidden="true">↗</span>
+            Mở bản nháp email <span aria-hidden="true">↗</span>
           </button>
         </form>
       </div>
 
       <div id="thank-you" className="mt-12 border-t border-slate-200 pt-7 md:mt-16">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[.18em] text-vietmed-800">Lời cảm ơn</p>
+        <p className="font-mono text-xs font-semibold uppercase tracking-[.18em] text-vietmed-800">Tổng kết và cam kết</p>
         <div className="mt-3 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <h3 className="text-2xl font-semibold leading-tight tracking-[-.035em] text-slate-950 sm:text-3xl">Trân trọng cảm ơn Vietmed và các anh chị.</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Cảm ơn Ban Giám đốc, người hướng dẫn và đồng nghiệp đã đồng hành, chia sẻ kinh nghiệm trong hành trình học việc và thử việc.</p>
+            <h3 className="text-2xl font-semibold leading-tight tracking-[-.035em] text-slate-950 sm:text-3xl">Tôi mong được tiếp tục phát triển tại Vietmed</h3>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{aboutProfile.summary}</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{aboutProfile.thanks}</p>
           </div>
           <a className="font-semibold text-vietmed-800 transition-colors hover:text-vietmed-900 md:text-right" href="#home">Trở về đầu trang ↑</a>
         </div>

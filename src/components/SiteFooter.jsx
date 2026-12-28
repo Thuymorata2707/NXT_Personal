@@ -15,13 +15,13 @@ export default function SiteFooter({ isProductPage = false }) {
               <span className="site-footer__name">{aboutProfile.name}</span>
             </a>
             <p className="site-footer__description">
-              Hành trình phát triển chuyên môn về thiết bị y tế của tôi tại Vietmed.
+              {aboutProfile.role}
             </p>
-            <p className="site-footer__meta">Báo cáo phát triển cá nhân · 2025–2026</p>
+            <p className="site-footer__meta">Báo cáo kết thúc thử việc · {aboutProfile.period}</p>
           </div>
 
           <nav className="site-footer__nav" aria-label="Liên kết chân trang">
-            <h2 className="site-footer__heading">Khám phá</h2>
+            <h2 className="site-footer__heading">Nội dung báo cáo</h2>
             <div className="site-footer__links">
               {sectionNavigation.map((item) => (
                 <a href={sectionHref(item.id)} key={item.id}>

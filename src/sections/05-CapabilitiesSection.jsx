@@ -1,25 +1,10 @@
 const capabilities = [
-  {
-    number: "01",
-    title: "Chẩn đoán hình ảnh",
-    category: "Thiết bị y tế",
-    description:
-      "Tìm hiểu các dòng máy, cấu hình và quy trình hỗ trợ triển khai thiết bị chẩn đoán hình ảnh.",
-  },
-  {
-    number: "02",
-    title: "Hỗ trợ thiết bị xét nghiệm",
-    category: "Hỗ trợ chuyên môn",
-    description:
-      "Tìm hiểu thêm về thiết bị xét nghiệm và phối hợp thực hiện các công việc liên quan theo phân công.",
-  },
-  {
-    number: "03",
-    title: "Web quản lý phòng Kỹ thuật",
-    category: "Ứng dụng CNTT",
-    description:
-      "Ứng dụng nền tảng công nghệ thông tin để hỗ trợ quản lý hoạt động của phòng Kỹ thuật Vietmed.",
-  },
+  { number: "01", category: "Chẩn đoán hình ảnh", title: "Từ đầu dò đến hình ảnh",
+    description: "Tôi tìm hiểu nguyên lý áp điện, quá trình phát và thu sóng siêu âm, kỹ thuật tạo chùm tia và các yếu tố ảnh hưởng đến độ phân giải, độ xuyên sâu." },
+  { number: "02", category: "Thực hành siêu âm", title: "Tối ưu hình ảnh",
+    description: "Tôi thực hành chọn bộ thông số cài sẵn, điều chỉnh hình ảnh và sử dụng chế độ Doppler khi khảo sát giải phẫu dưới sự hướng dẫn của kỹ sư." },
+  { number: "03", category: "Vật lý trị liệu", title: "Nguyên lý và vận hành",
+    description: "Tôi tìm hiểu tác động của các tác nhân vật lý lên mô, cơ và thần kinh, sau đó thực hành chọn chương trình và thiết lập thông số trên thiết bị." },
 ];
 
 export function CapabilityCards() {

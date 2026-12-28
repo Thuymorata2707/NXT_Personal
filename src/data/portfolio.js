@@ -8,7 +8,7 @@ export const companyFacts = [
 ];
 
 export const companyPhoto = {
-  src: "/images/vietmed-hanoi-campus.webp",
+  src: "/optimized/vietmed-hanoi-campus.webp",
   alt: "Ảnh dọc tòa nhà và khu vực Vietmed Hà Nội, gồm Vietmed Service Center",
 };
 
@@ -16,136 +16,144 @@ export const companyBrands = [
   {
     name: "Alpinion",
     focus: "Siêu âm",
-    logo: "https://www.alpinion.co.kr/uploadImage/event/202602/1768154026000000012.jpg",
+    logo: "/optimized/brand-1.webp",
     href: "https://vietmed.vn/collections/alpinion",
   },
   {
     name: "SonoScape",
     focus: "Nội soi",
-    logo: "https://sonoscapeindia.in/img/logo/sonoscape-logo.png",
+    logo: "/optimized/brand-2.webp",
     href: "https://vietmed.vn/collections/sonoscape",
   },
   {
     name: "Mindray",
     focus: "Xét nghiệm",
-    logo: "https://maysieuammindray.com/wp-content/uploads/2022/11/223.jpg",
+    logo: "/optimized/brand-3.webp",
     href: "https://vietmed.vn/collections/may-xet-nghiem",
   },
   {
     name: "Minato",
     focus: "VLTL – PHCN",
-    logo: "https://media.licdn.com/dms/image/v2/C4D0BAQFywqPKNXGfeA/company-logo_200_200/company-logo_200_200/0/1636986215766/minatoplatform_logo?e=2147483647&v=beta&t=zWkojbLzxeVlp22FbRl5r9v8OJoB8v5G4HCg40x6Rgc",
+    logo: "/optimized/vietmed-minato.webp",
     href: "https://vietmed.vn/collections/thiet-bi-phuc-hoi-chuc-nang-vat-ly-tri-lieu",
   },
   {
     name: "Fujirebio",
     focus: "Xét nghiệm miễn dịch",
-    logo: "https://www.triolab.no/media/r1glienn/fujirebio-logo-png.png",
+    logo: "/optimized/brand-5.webp",
     href: "https://vietmed.vn/collections/may-xet-nghiem",
   },
 ];
 
 export const hospitalPartners = [
-  { name: "Bệnh viện Bạch Mai", logo: "bv_b_ch_mai.jpg" },
-  { name: "Bệnh viện Hữu nghị Việt Đức", logo: "bv_h_u_ngh__vi_t_d_c.jpg" },
-  { name: "Bệnh viện Trung ương Quân đội 108", logo: "bv_trung___ng_qu_n_d_i_108.jpg" },
-  { name: "Bệnh viện Phụ sản Trung ương", logo: "bv_ph__s_n__trung___ng.jpg" },
-  { name: "Hệ thống Y tế Vinmec", logo: "bv_vinmec.jpg" },
-  { name: "Bệnh viện Đa khoa Tâm Anh", logo: "bv_tam_anh.jpg" },
-  { name: "Bệnh viện Mặt Trời · Sun Group", logo: "bv_m_t_tr_i_sun_group.jpg" },
-  { name: "Bệnh viện Đa khoa Hợp Lực", logo: "bv_da_khoa_h__d_ng.jpg" },
-  { name: "Bệnh viện Đa khoa tỉnh Thanh Hóa", logo: "bv_da_khoa_t_nh_thanh_h_a.jpg" },
-  { name: "Bệnh viện Đa khoa Hải Phòng", logo: "bv_da_khoa_h_i_ph_ng.jpg" },
-].map((hospital) => ({
-  ...hospital,
-  logo: `https://cdn.hstatic.net/files/200001042017/file/${hospital.logo}`,
-}));
+  { name: "Bệnh viện Bạch Mai", logo: "/optimized/brand-6.webp" },
+  { name: "Bệnh viện Hữu nghị Việt Đức", logo: "/optimized/brand-7.webp" },
+  { name: "Bệnh viện Trung ương Quân đội 108", logo: "/optimized/brand-8.webp" },
+  { name: "Bệnh viện Phụ sản Trung ương", logo: "/optimized/brand-9.webp" },
+  { name: "Hệ thống Y tế Vinmec", logo: "/optimized/brand-10.webp" },
+  { name: "Bệnh viện Đa khoa Tâm Anh", logo: "/optimized/brand-11.webp" },
+  { name: "Bệnh viện Mặt Trời · Sun Group", logo: "/optimized/brand-12.webp" },
+  { name: "Bệnh viện Đa khoa Hợp Lực", logo: "/optimized/brand-13.webp" },
+  { name: "Bệnh viện Đa khoa tỉnh Thanh Hóa", logo: "/optimized/brand-14.webp" },
+  { name: "Bệnh viện Đa khoa Hải Phòng", logo: "/optimized/brand-15.webp" },
+];
 
-export const vietmedLogo = "https://cdn.hstatic.net/themes/200001042017/1001404866/14/logo.png?v=1256";
+export const vietmedLogo = "/optimized/brand-0.webp";
+
+export const fieldwork = [
+  {
+    src: "/optimized/vietmed-packing.webp",
+    alt: "Đội ngũ Vietmed chuẩn bị đóng gói thiết bị",
+    title: "Chuẩn bị thiết bị trước khi giao",
+    category: "Đóng gói và giao hàng",
+    note: "Tôi tham gia đóng gói và giao thiết bị. Đây là lúc tôi làm quen với các bộ phận của máy và cách phối hợp giữa các thành viên trong nhóm.",
+  },
+  {
+    src: "/optimized/vietmed-practice.webp",
+    alt: "Thực hành thao tác trên bảng điều khiển máy siêu âm",
+    title: "Điều chỉnh hình ảnh trên máy",
+    category: "Thực hành siêu âm",
+    note: "Khi thực hành, tôi học cách chọn bộ thông số cài sẵn, điều chỉnh hình ảnh và sử dụng Doppler. Tôi cần tiếp tục củng cố kiến thức giải phẫu để hiểu rõ hơn từng ứng dụng.",
+  },
+  {
+    src: "/optimized/vietmed-outreach.webp",
+    alt: "Xe chụp X-quang lưu động tại điểm khám cộng đồng",
+    title: "Hỗ trợ chụp X-quang lưu động",
+    category: "Hoạt động cộng đồng",
+    note: "Tại điểm khám cộng đồng, tôi có dịp tham gia hỗ trợ hoạt động chụp X-quang lưu động và quan sát cách đội ngũ kỹ thuật phối hợp tại hiện trường.",
+  },
+];
 
 export const installationImages = [
   {
     src: "/images/installations/xcube-50-support.jpg",
     alt: "Kỹ sư Vietmed hỗ trợ hướng dẫn vận hành máy siêu âm Alpinion X-CUBE 50 tại cơ sở y tế",
-    title: "Hỗ trợ tại cơ sở y tế",
+    title: "Hướng dẫn vận hành tại cơ sở y tế",
     model: "Alpinion X-CUBE 50",
   },
   {
     src: "/images/installations/xcube-60-support.jpg",
     alt: "Hỗ trợ kỹ sư trong quá trình hướng dẫn sử dụng máy siêu âm Alpinion X-CUBE 60",
-    title: "Hỗ trợ hướng dẫn sử dụng",
+    title: "Phối hợp hướng dẫn sử dụng",
     model: "Alpinion X-CUBE 60",
   },
   {
     src: "/images/installations/xcube-70-support.jpg",
     alt: "Máy siêu âm Alpinion X-CUBE 70 sau khi được lắp đặt tại cơ sở y tế",
-    title: "Tìm hiểu cấu hình thiết bị",
+    title: "Tìm hiểu cấu hình sau lắp đặt",
     model: "Alpinion X-CUBE 70",
   },
 ];
 
+// Ảnh hoạt động trong báo cáo kết thúc thử việc, slide 15.
 export const journeyGallery = [
-  ...[
-    "0A295700-702D-4FE6-8153-1B8F183B2375_1_105_c.jpeg",
-    "525E7714-D729-4F19-A1A3-D3673034E031_4_5005_c.jpeg",
-    "5682B2EF-C310-492E-A06E-414E6015B958_1_105_c.jpeg",
-    "678F70BA-4AA9-4E09-B599-B312E472FF9E_4_5005_c.jpeg",
-    "68D077A8-A161-47AF-9844-A4DC54383F34_1_105_c.jpeg",
-    "89B1056D-1DEB-4042-8F64-94899A77E1B3_4_5005_c.jpeg",
-    "92929813-5BB1-4ACC-B60E-DFAE880B10F2_1_105_c.jpeg",
-    "9E215633-FB37-439E-9889-701EDC99220C_4_5005_c.jpeg",
-    "A361BAF6-11CB-447F-B40C-C1853A0317C5_4_5005_c.jpeg",
-    "D88F5CA4-191E-4586-93F3-D844CF48D9E5_4_5005_c.jpeg",
-    "E65EE9E7-CA50-49FA-A0CF-D0D5194A8408_1_105_c.jpeg",
-    "F25070DE-33D5-4C2A-90A3-A873F66AD672_1_105_c.jpeg",
-    "57E142EC-A04A-4A25-8F16-E7EFFE989EA7_4_5005_c.jpeg",
-    "A85D21C7-660A-4865-A933-0ACEA78077A6_4_5005_c.jpeg",
-  ].map((file, index) => ({
-    src: `/images/${file}`,
-    alt: `Khoảnh khắc ${index + 1} trong quá trình làm việc tại Vietmed`,
-  })),
+  { src: "/optimized/vietmed-warehouse.webp", group: "Công việc", alt: "Các kiện thiết bị tại kho trước khi giao hàng" },
+  { ...fieldwork[0], group: "Công việc" },
+  { src: "/images/525E7714-D729-4F19-A1A3-D3673034E031_4_5005_c.jpeg", group: "Công việc", alt: "Vận chuyển kiện thiết bị bằng xe bán tải" },
+  { src: "/images/9E215633-FB37-439E-9889-701EDC99220C_4_5005_c.jpeg", group: "Công việc", alt: "Xe giao hàng tại điểm tiếp nhận thiết bị" },
+  { src: "/optimized/vietmed-system.webp", group: "Siêu âm", alt: "Máy siêu âm Alpinion và bộ đầu dò tại cơ sở y tế" },
+  { ...fieldwork[1], group: "Siêu âm" },
+  { src: "/images/D88F5CA4-191E-4586-93F3-D844CF48D9E5_4_5005_c.jpeg", group: "Siêu âm", alt: "Bố trí máy siêu âm và máy tính trong phòng khám" },
+  { src: "/images/57E142EC-A04A-4A25-8F16-E7EFFE989EA7_4_5005_c.jpeg", group: "Siêu âm", alt: "Máy siêu âm tại phòng khám sau khi bố trí thiết bị" },
+  { src: "/images/A361BAF6-11CB-447F-B40C-C1853A0317C5_4_5005_c.jpeg", group: "Học tập", alt: "Trao đổi về thao tác sử dụng máy siêu âm" },
+  { src: "/images/678F70BA-4AA9-4E09-B599-B312E472FF9E_4_5005_c.jpeg", group: "Sự kiện", alt: "Khu trưng bày thiết bị phục hồi chức năng của Vietmed" },
+  { src: "/images/89B1056D-1DEB-4042-8F64-94899A77E1B3_4_5005_c.jpeg", group: "Sự kiện", alt: "Gian trưng bày máy siêu âm và thiết bị y tế" },
+  { src: "/images/5682B2EF-C310-492E-A06E-414E6015B958_1_105_c.jpeg", group: "Sự kiện", alt: "Khách tham quan tìm hiểu thiết bị tại gian hàng" },
+  { src: "/optimized/vietmed-exhibit.webp", group: "Sự kiện", alt: "Gian giới thiệu thiết bị trị liệu tại cơ sở y tế" },
+  { src: "/images/F25070DE-33D5-4C2A-90A3-A873F66AD672_1_105_c.jpeg", group: "Sự kiện", alt: "Trao đổi với khách tham quan tại khu trưng bày" },
+  { src: "/optimized/vietmed-community.webp", group: "Cộng đồng", alt: "Buổi gặp gỡ người dân tại địa phương" },
+  { ...fieldwork[2], group: "Cộng đồng" },
+  { src: "/optimized/vietmed-football.webp", group: "Tập thể", alt: "Đội bóng Vietmed trong hoạt động thể thao tập thể" },
   {
+    group: "Học tập",
+    date: "2026",
     src: "/images/academic-achievement-2026.jpeg",
-    alt: "Giấy vinh danh Nguyễn Xuân Thủy là sinh viên giỏi toàn khóa năm 2026 của Trường Đại học Điện lực",
+    alt: "Giấy vinh danh Nguyễn Xuân Thuỷ là sinh viên giỏi toàn khóa năm 2026 của Trường Đại học Điện lực",
   },
   {
+    group: "Cộng đồng",
     src: "/images/mobile-xray-community-outreach.jpeg",
     alt: "Tham gia hỗ trợ hoạt động chụp X-quang lưu động phục vụ người dân tại cộng đồng",
   },
   ...installationImages.map((image) => ({
     src: image.src,
     alt: image.alt,
-    caption: image.title,
+    group: "Siêu âm",
+    caption: `${image.model} · ${image.title}`,
   })),
 ];
 
 export const workTimeline = [
-  {
-    date: "12/2025",
-    label: "Phòng Hành chính",
-    title: "Bắt đầu tìm hiểu hoạt động công ty",
-    description: "Làm quen với danh mục sản phẩm Vietmed, quy trình đóng gói, tiếp nhận và nhập hàng.",
-  },
-  {
-    date: "03/2026 — 10/2026",
-    label: "Phòng Kỹ thuật",
-    title: "Học việc và đồng hành cùng đội Kỹ thuật",
-    description:
-      "Đồng hành trong các chuyến lắp đặt, tìm hiểu thiết bị và quy trình triển khai, đồng thời tích lũy trải nghiệm tại cơ sở y tế.",
-  },
-  {
-    date: "04/2026",
-    label: "Tốt nghiệp",
-    title: "Tốt nghiệp loại Giỏi",
-    description: "Hoàn thành chương trình học và tốt nghiệp loại Giỏi.",
-  },
-  {
-    date: "11–12/2026",
-    label: "Thử việc",
-    title: "Bắt đầu giai đoạn thử việc",
-    description:
-      "Tiếp tục phát triển chuyên môn tại Vietmed và đảm nhiệm các công việc được giao trong giai đoạn thử việc.",
-  },
+  { step: "01", label: "Nội quy và quy chế", title: "Làm quen với môi trường Vietmed",
+    description: "Tôi tìm hiểu nội quy công ty, tác phong làm việc và cách phối hợp giữa các phòng ban." },
+  { step: "02", label: "Đóng gói và giao hàng", title: "Chuẩn bị thiết bị tại kho",
+    description: "Tôi tham gia đóng gói và giao hàng, qua đó hiểu rõ hơn công việc chuẩn bị trước khi đưa máy đến cơ sở y tế." },
+  { step: "03", label: "Sản phẩm và lắp đặt", title: "Hỗ trợ lắp đặt tại cơ sở y tế",
+    description: "Tôi tìm hiểu các dòng thiết bị Vietmed phân phối và cùng các kỹ sư hỗ trợ lắp đặt tại hiện trường." },
+  { step: "04", label: "Thực hành", title: "Thao tác trên máy siêu âm và thiết bị vật lý trị liệu",
+    description: "Dưới sự hướng dẫn của kỹ sư, tôi thực hành điều chỉnh hình ảnh siêu âm và lựa chọn chương trình trên thiết bị vật lý trị liệu." },
+  { step: "05", label: "Kết thúc thử việc", title: "Tự đánh giá và đề xuất kế hoạch phát triển",
+    description: "Tôi tổng hợp những gì đã học, xác định các kỹ năng cần rèn thêm và đề xuất hướng phát triển tại Vietmed." },
 ];
 
 export const sectionNavigation = [

@@ -1,3 +1,5 @@
+import { aboutProfile } from "../data/aboutProfile.js";
+import Report from "../components/Report.jsx";
 import {
   motion,
   useMotionValue,
@@ -6,7 +8,7 @@ import {
 } from "motion/react";
 import { useEffect, useState } from "react";
 
-const HERO_ROLE = "Thiết bị chẩn đoán hình ảnh";
+const HERO_ROLE = aboutProfile.role;
 
 function TypedRole() {
   const reduceMotion = useReducedMotion();
@@ -78,7 +80,7 @@ function PortraitCard() {
       >
         <img
           className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
-          src="/images/avt.png"
+          src="/optimized/avt.webp"
           alt="Chân dung Nguyễn Xuân Thuỷ"
           fetchPriority="high"
         />
@@ -113,7 +115,7 @@ function PortraitCard() {
         </span>
         <span>
           <strong className="block text-xs font-semibold text-white">Thiết bị y tế</strong>
-          <small className="mt-0.5 block text-[10px] text-slate-400">Học hỏi · Khám phá · Phát triển</small>
+          <small className="mt-0.5 block text-[10px] text-slate-400">Chủ động học hỏi · Tận tâm phục vụ</small>
         </span>
         <span className="ml-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300">Vietmed</span>
       </div>
@@ -126,41 +128,37 @@ export default function HeroSection() {
     <section
       id="home"
       aria-label="Giới thiệu báo cáo"
-      className="portfolio-hero relative isolate mx-auto grid min-h-[720px] max-w-[1160px] scroll-mt-28 grid-cols-1 items-center gap-8 px-4 py-14 text-slate-950 sm:py-16 lg:min-h-[calc(100dvh-76px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:items-start lg:pt-10 lg:pb-0"
+      className="portfolio-hero relative isolate mx-auto grid min-h-[720px] max-w-[1160px] scroll-mt-28 grid-cols-1 items-center gap-8 px-4 py-7 text-slate-950 sm:py-16 lg:min-h-[calc(100dvh-76px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:items-start lg:pt-10 lg:pb-0"
     >
       <div className="hero-copy relative z-10 py-4 lg:py-0">
         <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/75 px-4 py-2.5 text-xs text-slate-600 shadow-[0_8px_28px_rgba(22,50,79,.08)] backdrop-blur-md">
           <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
-          <span className="font-medium">Kỹ sư Chẩn đoán hình ảnh</span>
-          <span className="text-slate-300">|</span>
-          <span>Vietmed · Hà Nội 🇻🇳</span>
+          <span className="font-medium">{aboutProfile.period}</span>
+          <span className="hidden text-slate-300 sm:inline">|</span>
+          <span className="hidden sm:inline">Vietmed · Hà Nội</span>
         </div>
 
-        <p className="mt-12 font-mono text-sm tracking-[.12em] text-vietmed-700 sm:mt-14">XIN CHÀO, TÔI LÀ</p>
+        <p className="mt-7 font-mono text-sm tracking-[.12em] text-vietmed-700 sm:mt-14">BÁO CÁO KẾT THÚC THỬ VIỆC</p>
         <h1 className="mt-3 max-w-3xl text-[clamp(3rem,4.4vw,4.5rem)] font-semibold leading-[.98] tracking-[-.065em] text-slate-950">
           Nguyễn Xuân <span className="hero-name-accent">Thuỷ</span>
         </h1>
-        <p className="hero-terminal mt-6 font-mono text-lg text-slate-600 sm:text-xl" aria-label={HERO_ROLE}>
+        <p className="hero-terminal mt-6 font-mono text-base text-slate-600 sm:text-xl" aria-label={HERO_ROLE}>
           <span className="text-vietmed-700" aria-hidden="true">&gt;</span> <TypedRole />
         </p>
         <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-          Tôi đang phát triển chuyên môn về thiết bị y tế tại Vietmed, kết hợp nền tảng công nghệ thông tin với trải nghiệm thực tế trong lĩnh vực chẩn đoán hình ảnh.
+          Tại Vietmed, tôi học cách vận dụng kiến thức về thiết bị chẩn đoán hình ảnh vào công việc thực tế, từ hỗ trợ lắp đặt đến thực hành trên máy siêu âm. Nền tảng công nghệ thông tin giúp tôi tìm hiểu cách hệ thống xử lý tín hiệu và tạo ảnh.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a className="hero-primary-button inline-flex min-h-12 items-center gap-3 rounded-full px-6 font-semibold text-slate-950 transition hover:-translate-y-0.5" href="#journey">
+        <div className="mt-8 flex flex-wrap gap-2 max-sm:text-sm">
+          <a className="hero-primary-button inline-flex min-h-12 items-center gap-2 rounded-full px-3 sm:px-6 font-semibold text-slate-950 transition hover:-translate-y-0.5" href="#journey">
             Xem hành trình <span aria-hidden="true">↗</span>
           </a>
-          <a className="inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-300 bg-white/70 px-6 font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white" href="#products">
-            Khám phá thiết bị <span aria-hidden="true">↓</span>
+          <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-slate-300 bg-white/70 px-3 sm:px-6 font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white" href="#products">
+            Xem thiết bị <span aria-hidden="true">↓</span>
           </a>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[.18em] text-slate-500 sm:mt-14">
-          <span>Thiết bị y tế</span><span className="text-vietmed-500">/</span>
-          <span>Chẩn đoán hình ảnh</span><span className="text-vietmed-500">/</span>
-          <span>Vietmed</span>
-        </div>
+        <Report />
       </div>
       <PortraitCard />
       <span className="hero-scroll-cue pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 font-mono text-[9px] uppercase tracking-[.3em] text-slate-500 lg:block">Cuộn để khám phá <span className="mt-2 block text-center text-base">↓</span></span>

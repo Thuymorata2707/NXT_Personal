@@ -1,3 +1,4 @@
+import Results from "../components/Results.jsx";
 import { productCards } from "../data/productDetails.js";
 import SectionHeading from "../components/SectionHeading.jsx";
 import { CapabilityCards } from "./05-CapabilitiesSection.jsx";
@@ -6,14 +7,15 @@ export default function ProductsSection() {
   return (
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="capabilities">
       <div data-reveal>
-        <SectionHeading kicker="Năng lực chuyên môn" description="Nền tảng công nghệ thông tin và trải nghiệm tại Vietmed hỗ trợ tôi trong quá trình tìm hiểu thiết bị y tế.">
-          Năng lực và nhóm thiết bị.
+        <SectionHeading kicker="Chuyên môn" description="Tôi tập trung vào siêu âm, nội soi và thiết bị phục hồi chức năng. Thiết bị xét nghiệm là lĩnh vực tôi muốn tìm hiểu tiếp theo.">
+          Kiến thức và kỹ năng đã tiếp cận
         </SectionHeading>
       </div>
       <CapabilityCards />
+      <Results standalone />
       <div id="products" className="scroll-mt-28 pt-10 md:pt-12">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <h3 className="text-xl font-semibold tracking-tight text-slate-950">Nhóm sản phẩm đang tìm hiểu</h3>
+          <h3 className="text-xl font-semibold tracking-tight text-slate-950">Danh mục thiết bị và hướng tìm hiểu tiếp theo</h3>
           <span className="font-mono text-xs text-slate-500">4 nhóm thiết bị</span>
         </div>
         <div className="divide-y divide-slate-200 border-y border-slate-200" data-reveal>
@@ -34,7 +36,7 @@ export default function ProductsSection() {
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
                   <a className="inline-flex items-center gap-2 text-sm font-semibold text-red-800 transition-colors hover:text-red-950" href={product.path}>
-                    Khám phá chi tiết <span aria-hidden="true">→</span>
+                    Xem chi tiết <span aria-hidden="true">→</span>
                   </a>
                   <a className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-red-800" href={product.sourceHref} target="_blank" rel="noreferrer">
                     Danh mục Vietmed ↗
@@ -43,7 +45,7 @@ export default function ProductsSection() {
               </div>
               <div className="hidden overflow-hidden rounded-2xl bg-slate-50 md:block">
                 {product.image ? (
-                  <img className="aspect-[4/3] h-full w-full object-cover" src={product.image} alt={product.imageAlt} loading="lazy" />
+                  <img className="aspect-[4/3] w-full bg-white object-contain" src={product.image} alt={product.imageAlt} loading="lazy" />
                 ) : (
                   <div className="grid aspect-[4/3] place-items-center border border-slate-100 px-4 text-center">
                     <span className="text-sm font-medium text-slate-500">{product.brand}</span>

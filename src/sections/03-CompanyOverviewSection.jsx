@@ -12,10 +12,9 @@ export default function CompanyOverviewSection() {
       <div data-reveal>
         <SectionHeading
           kicker="Môi trường làm việc"
-          description="Tìm hiểu về Vietmed và môi trường nơi tôi bắt đầu hành trình kỹ thuật thiết bị y tế."
+          description="Qua những chia sẻ của Ban Lãnh đạo và các kỹ sư, tôi hiểu rằng muốn tư vấn đúng cấu hình, trước hết phải hiểu nguyên lý thiết bị và nhu cầu của người sử dụng."
         >
-          Môi trường làm việc<br />
-          tại Vietmed.
+          Vietmed
         </SectionHeading>
       </div>
 
@@ -41,7 +40,7 @@ export default function CompanyOverviewSection() {
           <article className="company-profile-panel rounded-[28px] border border-slate-200 border-l-[5px] border-l-vietmed-700 bg-vietmed-50 p-7 sm:p-9">
             <div className="flex items-start justify-between gap-4">
               <span className="pt-2 font-mono text-[11px] font-semibold tracking-[.16em] text-vietmed-800">
-                VIETNAM MEDICAL EQUIPMENT & TECHNOLOGY
+                THIẾT BỊ VÀ GIẢI PHÁP Y TẾ
               </span>
               <img className="w-24 shrink-0 rounded-lg bg-white p-2 sm:w-32" src={vietmedLogo} alt="Vietmed" loading="lazy" />
             </div>
@@ -92,7 +91,7 @@ export default function CompanyOverviewSection() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 className="mt-1 text-lg font-semibold tracking-tight text-slate-950">
-                  Vietmed và thương hiệu sản phẩm
+                  Các thương hiệu thiết bị
                 </h3>
               </div>
             </div>
@@ -116,7 +115,7 @@ export default function CompanyOverviewSection() {
                   aria-label={`${brand.name} · ${brand.focus} · xem trên Vietmed.vn`}
                   key={brand.name}
                 >
-                  <img
+                  {brand.logo ? <img
                     className="max-h-16 max-w-full object-contain"
                     src={brand.logo}
                     alt=""
@@ -124,7 +123,7 @@ export default function CompanyOverviewSection() {
                     onError={(event) => {
                       event.currentTarget.hidden = true;
                     }}
-                  />
+                  /> : <strong className="text-lg text-red-700">MINATO</strong>}
                 </a>
               ))}
             </div>

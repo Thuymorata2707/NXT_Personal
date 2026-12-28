@@ -1,7 +1,7 @@
 const topics = [
-  "Nhật ký tìm hiểu thiết bị chẩn đoán hình ảnh",
-  "Bài học từ những chuyến đi cùng đội Kỹ thuật",
-  "Cách ghi nhận và hệ thống hóa thông tin kỹ thuật",
+  "Đặc tính đầu dò, độ phân giải và độ xuyên sâu",
+  "Cài đặt hình ảnh và sử dụng Doppler",
+  "Nguyên lý và ứng dụng của thiết bị vật lý trị liệu",
 ];
 
 export function BlogTopics() {

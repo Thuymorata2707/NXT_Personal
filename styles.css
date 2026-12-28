@@ -1031,15 +1031,6 @@ html[data-theme="dark"] .hero-name-accent {
   gap: 16px;
 }
 
-.journey-lightbox__viewer img {
-  display: block;
-  width: auto;
-  max-width: calc(100% - 112px);
-  max-height: min(76vh, 880px);
-  margin-inline: auto;
-  object-fit: contain;
-}
-
 .journey-lightbox__caption {
   margin: 12px 56px 0;
   color: #cbd5e1;
@@ -1065,8 +1056,6 @@ html[data-theme="dark"] .hero-name-accent {
     height: 34px;
     flex-basis: 34px;
   }
-
-  .journey-lightbox__viewer img { max-width: calc(100% - 84px); }
 
   .journey-lightbox__caption { margin-inline: 0; }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { animate, inView } from "motion/react";
 import AboutSection from "./sections/02-AboutSection.jsx";
 import CompanyOverviewSection from "./sections/03-CompanyOverviewSection.jsx";
@@ -7,7 +7,7 @@ import EducationSection from "./sections/09-EducationSection.jsx";
 import HeroSection from "./sections/01-HeroSection.jsx";
 import ProductsSection from "./sections/06-ProductsSection.jsx";
 import ContactSection from "./sections/14-ContactSection.jsx";
-import ProductDetailPage from "./components/ProductDetailPage.jsx";
+
 import SectionNavigation from "./components/SectionNavigation.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
@@ -15,14 +15,19 @@ import WorkTimeline from "./sections/04-WorkTimeline.jsx";
 import { sectionNavigation } from "./data/portfolio.js";
 import { productDetails } from "./data/productDetails.js";
 
+const ProductDetailPage = lazy(() => import("./components/ProductDetailPage.jsx"));
+
 export default function App() {
   const pageRef = useRef(null);
   const [activeSection, setActiveSection] = useState("home");
   const productRoute = window.location.pathname.match(/^\/products\/([^/]+)\/?$/)?.[1];
-  const selectedProduct = productRoute ? productDetails[productRoute] : null;
+  const selectedProduct = Object.hasOwn(productDetails, productRoute) ? productDetails[productRoute] : null;
   const isUnknownProductRoute = window.location.pathname.startsWith("/products/") && !selectedProduct;
 
   useEffect(() => {
+    if (selectedProduct) document.title = selectedProduct.title + " · Nguyễn Xuân Thuỷ | Vietmed";
+    if (isUnknownProductRoute) document.title = "Không tìm thấy thiết bị | Vietmed";
+    if (selectedProduct || isUnknownProductRoute) return;
     let frame = 0;
     const updateActiveSection = () => {
       cancelAnimationFrame(frame);
@@ -84,7 +89,9 @@ export default function App() {
       <div ref={pageRef} className="report-canvas min-h-screen text-slate-900 selection:bg-vietmed-100 selection:text-vietmed-900">
         <CursorSpotlight />
         <SiteHeader isProductPage />
-        <ProductDetailPage product={selectedProduct} />
+        <Suspense fallback={<main className="min-h-screen p-10" role="status">Đang tải thiết bị…</main>}>
+          <ProductDetailPage product={selectedProduct} />
+        </Suspense>
         <SiteFooter isProductPage />
       </div>
     );

@@ -1,22 +1,22 @@
 const areas = [
-  ["Kiến thức chuyên môn", "Hệ thống hóa kiến thức về từng nhóm thiết bị, cấu hình, nguyên lý và quy trình triển khai."],
-  ["Kỹ năng kỹ thuật", "Tích lũy kinh nghiệm qua nhiệm vụ được giao và những lần đồng hành cùng đội Kỹ thuật."],
-  ["Giao tiếp & phối hợp", "Trao đổi rõ ràng, tiếp nhận hướng dẫn và phối hợp hiệu quả với đồng nghiệp."],
-  ["Tư duy hệ thống", "Xem xét mối liên hệ giữa thiết bị, quy trình triển khai và nhu cầu sử dụng."],
-  ["Tác phong", "Chuẩn bị chu đáo, làm việc cẩn trọng và có trách nhiệm với từng nhiệm vụ."],
-  ["Khả năng tự học", "Ghi lại câu hỏi, tra cứu tài liệu và hệ thống hóa kiến thức sau mỗi trải nghiệm."],
+  ["Đào tạo sản phẩm", "Tôi mong được tham gia các khóa đào tạo chuyên sâu do Vietmed và các hãng tổ chức."],
+  ["Kinh nghiệm hiện trường", "Tôi muốn tham gia thêm các dự án lắp đặt, bảo trì và xử lý sự cố cùng kỹ sư phụ trách."],
+  ["Tư vấn khách hàng", "Tôi cần rèn cách đặt câu hỏi để hiểu nhu cầu của từng chuyên khoa trước khi đề xuất cấu hình."],
+  ["Thiết bị xét nghiệm", "Tôi muốn tìm hiểu nguyên lý và cấu tạo của máy xét nghiệm để mở rộng chuyên môn."],
+  ["Ứng dụng công nghệ", "Tôi đề xuất phát triển phần mềm và website hỗ trợ các phòng ban theo dõi công việc."],
+  ["Đánh giá định kỳ", "Tôi mong nhận được phản hồi định kỳ từ người phụ trách để biết mình cần cải thiện kỹ năng nào."],
 ];
 
-const lessons = [
-  ["Điều cần củng cố", "Đào sâu kiến thức về từng dòng máy, cấu hình và tình huống triển khai thực tế."],
-  ["Cách tiếp tục học", "Ghi chép quy trình, chủ động trao đổi khi cần làm rõ và đối chiếu kiến thức với tài liệu sản phẩm."],
-  ["Bài học rút ra", "Công việc kỹ thuật cần sự chuẩn bị chu đáo, phối hợp nhịp nhàng và cẩn trọng ở mỗi khâu."],
+export const lessons = [
+  ["Hiểu thiết bị và ứng dụng", "Để tư vấn cấu hình phù hợp, tôi cần hiểu nguyên lý máy, kiến thức giải phẫu và cách từng chuyên khoa sử dụng thiết bị."],
+  ["Lắng nghe khách hàng", "Tôi học được rằng hỗ trợ kỹ thuật bắt đầu từ việc lắng nghe người sử dụng và theo sát vấn đề họ gặp phải."],
+  ["Giữ tác phong chuyên nghiệp", "Từ các anh chị đi trước, tôi học cách chuẩn bị chu đáo, phối hợp với đồng nghiệp và chủ động học hỏi khi gặp việc khó."],
 ];
 
-const stages = [
-  { period: "Trước mắt", goals: ["Củng cố kiến thức về các nhóm thiết bị đang tìm hiểu.", "Hệ thống hóa nội dung theo từng mẫu máy và tài liệu hướng dẫn."] },
-  { period: "Trung hạn", goals: ["Mở rộng trải nghiệm với thiết bị và công việc tại hiện trường.", "Nâng cao khả năng hỗ trợ chuyên môn cùng đội ngũ."] },
-  { period: "Dài hạn", goals: ["Xây dựng nền tảng chuyên môn vững chắc.", "Từng bước đảm nhận công việc độc lập và đóng góp cho Vietmed."] },
+export const stages = [
+  { period: "Chuyên sâu về hình ảnh", goals: ["Học sâu về nguyên lý máy, giải phẫu và ứng dụng lâm sàng.", "Thực hành để từng bước làm việc độc lập."] },
+  { period: "Mở rộng chuyên môn", goals: ["Học thêm về xét nghiệm, bảo trì và xử lý sự cố.", "Xin góp ý định kỳ từ kỹ sư phụ trách."] },
+  { period: "Ứng dụng công nghệ số", goals: ["Khảo sát nhu cầu của các phòng ban.", "Phát triển phần mềm và website hỗ trợ quản lý công việc."] },
 ];
 
 export default function EducationSection() {
@@ -25,10 +25,10 @@ export default function EducationSection() {
       <div data-reveal>
         <header className="education-intro">
           <div className="education-intro__title">
-            <p className="education-intro__kicker">Học vấn và phát triển</p>
-            <h2>Học tập, trưởng thành<br /><span>và định hướng.</span></h2>
+            <p className="education-intro__kicker">Định hướng và phát triển</p>
+            <h2>Học vấn và<br /><span>mục tiêu tại Vietmed</span></h2>
           </div>
-          <p className="education-intro__description">Nền tảng học vấn và những kỹ năng tôi đang phát triển trên hành trình làm việc tại Vietmed.</p>
+          <p className="education-intro__description">Tôi muốn trở thành kỹ sư chẩn đoán hình ảnh có thể làm việc độc lập, sau đó mở rộng sang thiết bị xét nghiệm và phát triển công cụ số cho Vietmed.</p>
         </header>
       </div>
 
@@ -41,16 +41,16 @@ export default function EducationSection() {
           </div>
         </article>
         <article className="education-credential education-credential--secondary">
-          <div className="education-credential__date"><span>Đào tạo chuyên môn</span></div>
+          <div className="education-credential__date"><span>03/2026 – 12/2026</span></div>
           <div className="education-credential__copy">
-            <h3>Chứng nhận và đào tạo thiết bị</h3>
-            <p>Thông tin các khóa học và chứng nhận chuyên môn sẽ được cập nhật theo hồ sơ thực tế.</p>
+            <h3>Học việc và thử việc tại Vietmed</h3>
+            <p>Tham gia lắp đặt, tìm hiểu cấu hình máy siêu âm và hỗ trợ hướng dẫn sử dụng tại cơ sở y tế.</p>
           </div>
         </article>
       </div>
 
       <div id="growth" className="scroll-mt-28 pt-9" data-reveal>
-        <h3 className="education-subheading">Năng lực đang rèn luyện</h3>
+        <h3 className="education-subheading">Đề xuất sau thời gian thử việc</h3>
         <div className="education-areas">
           {areas.map(([title, text], index) => (
             <article className="education-area" key={title}>
@@ -63,7 +63,7 @@ export default function EducationSection() {
       </div>
 
       <div id="roadmap" className="scroll-mt-28 pt-9" data-reveal>
-        <h3 className="education-subheading">Định hướng nghề nghiệp</h3>
+        <h3 className="education-subheading">Lộ trình phát triển tại Vietmed</h3>
         <div className="education-roadmap">
           {stages.map((stage, index) => (
             <article className={`education-stage ${index === 1 ? "is-current" : ""}`} key={stage.period}>
@@ -77,7 +77,7 @@ export default function EducationSection() {
       </div>
 
       <details id="lessons" className="education-lessons scroll-mt-28">
-        <summary>Bài học kinh nghiệm <span aria-hidden="true">+</span></summary>
+        <summary>Bài học từ Ban Lãnh đạo <span aria-hidden="true">+</span></summary>
         <div className="education-lessons__grid">
           {lessons.map(([title, text]) => (
             <article key={title}>

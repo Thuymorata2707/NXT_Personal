@@ -1,8 +1,11 @@
 export const aboutProfile = {
   name: "Nguyễn Xuân Thuỷ",
   role: "Kỹ sư Chẩn đoán hình ảnh",
+  period: "03/2026 – 12/2026",
+  summary: "Qua thời gian thử việc, tôi đã có nền tảng về thiết bị chẩn đoán hình ảnh và kinh nghiệm hỗ trợ lắp đặt. Tôi cần rèn thêm kỹ năng xử lý sự cố để từng bước làm việc độc lập tại cơ sở y tế.",
+  thanks: "Tôi xin cảm ơn Ban Lãnh đạo và các anh chị tại Vietmed đã tận tình hướng dẫn tôi trong thời gian học việc và thử việc. Tôi cam kết tiếp tục học hỏi, làm việc cẩn trọng và lắng nghe phản hồi của khách hàng cũng như đồng nghiệp.",
   location: "Vietmed · Hà Nội",
-  portrait: "/images/avt_777.jpeg",
+  portrait: "/optimized/avt_777.webp",
   introduction:
     "Tại Vietmed, tôi đang từng bước phát triển chuyên môn về thiết bị y tế. Nền tảng công nghệ thông tin giúp tôi tiếp cận công việc có hệ thống, từ tìm hiểu cấu tạo, nguyên lý đến quy trình vận hành và cách công nghệ hỗ trợ hoạt động kỹ thuật.",
   focus: [

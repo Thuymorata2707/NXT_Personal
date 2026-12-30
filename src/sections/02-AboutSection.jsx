@@ -1,5 +1,36 @@
-import { aboutProfile } from "../data/aboutProfile.js";
+// 02 · Giới thiệu bản thân
 import SectionHeading from "../components/SectionHeading.jsx";
+
+export const aboutProfile = {
+  name: "Nguyễn Xuân Thuỷ",
+  role: "Kỹ sư Chẩn đoán hình ảnh",
+  period: "03/2026 – 12/2026",
+  location: "Vietmed · Hà Nội",
+  portrait: "/optimized/avt_777.webp",
+  introduction:
+    "Khi học một mẫu máy, tôi bắt đầu từ tài liệu của hãng, đối chiếu từng bộ phận với thiết bị thực tế, sau đó quan sát kỹ sư thao tác và thực hành lại dưới sự hướng dẫn.",
+  focus: [
+    "Thiết bị chẩn đoán hình ảnh",
+    "Hỗ trợ thiết bị xét nghiệm",
+    "Ứng dụng CNTT cho quản lý kỹ thuật",
+  ],
+  strengths: [
+    "Vận dụng tư duy hệ thống từ nền tảng công nghệ thông tin",
+    "Chủ động tìm hiểu cấu tạo và quy trình vận hành của thiết bị",
+    "Tìm kiếm cách ứng dụng công nghệ vào công việc thực tế",
+  ],
+  interests: "Thiết bị chẩn đoán hình ảnh · Công nghệ ứng dụng trong kỹ thuật y tế",
+};
+
+const content = {
+  kicker: "Giới thiệu bản thân",
+  title: "Từ công nghệ thông tin",
+  accent: "đến thiết bị y tế",
+  description: "Tốt nghiệp loại Giỏi tại Trường Đại học Điện lực vào tháng 4/2026. Hiện tôi tập trung vào thiết bị chẩn đoán hình ảnh tại Vietmed.",
+  heading: "Tôi học cách vận hành máy siêu âm như thế nào?",
+  focus: "Chẳng hạn, khi điều chỉnh hình ảnh siêu âm, tôi so sánh hình ảnh trước và sau mỗi lần thay đổi thông số để hiểu tác dụng của thao tác vừa thực hiện.",
+  connect: "Trao đổi về chuyên môn, thiết bị y tế và công việc tại Vietmed.",
+};
 
 function ProfileLabel({ children }) {
   return (
@@ -14,12 +45,12 @@ export default function AboutSection() {
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="about">
       <div data-reveal>
         <SectionHeading
-          kicker="Giới thiệu bản thân"
-          description="Từ nền tảng công nghệ thông tin đến công việc tìm hiểu, triển khai và hỗ trợ thiết bị y tế."
+          kicker={content.kicker}
+          description={content.description}
         >
-              Hồ sơ của tôi.
+          {content.title}
           <br />
-          <span className="text-red-700">Hành trình kỹ thuật.</span>
+          <span className="text-red-700">{content.accent}</span>
         </SectionHeading>
       </div>
 
@@ -46,13 +77,13 @@ export default function AboutSection() {
           <article>
             <ProfileLabel>Giới thiệu</ProfileLabel>
             <h3 className="mt-3 max-w-3xl text-2xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
-              Nền tảng công nghệ thông tin giúp tôi tiếp cận kỹ thuật y tế một cách hệ thống.
+              {content.heading}
             </h3>
             <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
               {aboutProfile.introduction}
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
-              Tôi tập trung tìm hiểu cấu tạo, nguyên lý và quy trình vận hành thiết bị, đồng thời tìm cách ứng dụng công nghệ vào công việc kỹ thuật.
+              {content.focus}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {aboutProfile.focus.map((item) => (
@@ -88,7 +119,7 @@ export default function AboutSection() {
         </article>
         <article>
           <ProfileLabel>Kết nối</ProfileLabel>
-          <p className="mt-3 text-sm leading-6 text-slate-600">Trao đổi về chuyên môn, thiết bị y tế và công việc tại Vietmed.</p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">{content.connect}</p>
           <a className="mt-4 inline-flex items-center gap-2 font-semibold text-red-800 transition hover:text-red-950" href="#contact">
             Thông tin liên hệ <span aria-hidden="true">↗</span>
           </a>

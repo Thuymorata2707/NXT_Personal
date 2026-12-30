@@ -1,4 +1,4 @@
-import { aboutProfile } from "../data/aboutProfile.js";
+import { aboutProfile } from "../sections/02-AboutSection.jsx";
 import { sectionNavigation, vietmedLogo } from "../data/portfolio.js";
 
 export default function SiteFooter({ isProductPage = false }) {

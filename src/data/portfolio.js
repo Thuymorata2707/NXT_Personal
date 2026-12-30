@@ -1,12 +1,3 @@
-export const companyFacts = [
-  { label: "Phong cách làm việc", value: "Chuyên nghiệp · Tin cậy" },
-  { label: "Đội ngũ", value: "Nhiệt tình, tận tâm và thân thiện" },
-  { label: "Sản phẩm", value: "Danh mục phân phối đa dạng trong lĩnh vực thiết bị y tế" },
-  { label: "Quy trình", value: "Quy trình vận hành rõ ràng" },
-  { label: "Tiêu chuẩn", value: "ISO 9001:2015 · ISO 13485" },
-  { label: "Lĩnh vực", value: "Chẩn đoán hình ảnh · Nội soi · Xét nghiệm · VLTL–PHCN" },
-];
-
 export const companyPhoto = {
   src: "/optimized/vietmed-hanoi-campus.webp",
   alt: "Ảnh dọc tòa nhà và khu vực Vietmed Hà Nội, gồm Vietmed Service Center",
@@ -66,21 +57,21 @@ export const fieldwork = [
     alt: "Đội ngũ Vietmed chuẩn bị đóng gói thiết bị",
     title: "Chuẩn bị thiết bị trước khi giao",
     category: "Đóng gói và giao hàng",
-    note: "Tôi tham gia đóng gói và giao thiết bị. Đây là lúc tôi làm quen với các bộ phận của máy và cách phối hợp giữa các thành viên trong nhóm.",
+    note: "Chuẩn bị thân máy, đầu dò và phụ kiện theo cấu hình. Phối hợp với đồng nghiệp đóng gói và giao máy cho cơ sở y tế.",
   },
   {
     src: "/optimized/vietmed-practice.webp",
     alt: "Thực hành thao tác trên bảng điều khiển máy siêu âm",
     title: "Điều chỉnh hình ảnh trên máy",
     category: "Thực hành siêu âm",
-    note: "Khi thực hành, tôi học cách chọn bộ thông số cài sẵn, điều chỉnh hình ảnh và sử dụng Doppler. Tôi cần tiếp tục củng cố kiến thức giải phẫu để hiểu rõ hơn từng ứng dụng.",
+    note: "Thực hành chọn bộ thông số cài sẵn, chỉnh hình ảnh và sử dụng Doppler dưới sự hướng dẫn của kỹ sư.",
   },
   {
     src: "/optimized/vietmed-outreach.webp",
     alt: "Xe chụp X-quang lưu động tại điểm khám cộng đồng",
     title: "Hỗ trợ chụp X-quang lưu động",
     category: "Hoạt động cộng đồng",
-    note: "Tại điểm khám cộng đồng, tôi có dịp tham gia hỗ trợ hoạt động chụp X-quang lưu động và quan sát cách đội ngũ kỹ thuật phối hợp tại hiện trường.",
+    note: "Tham gia hỗ trợ chụp X-quang lưu động tại điểm khám sức khỏe cộng đồng.",
   },
 ];
 
@@ -143,25 +134,14 @@ export const journeyGallery = [
   })),
 ];
 
-export const workTimeline = [
-  { step: "01", label: "Nội quy và quy chế", title: "Làm quen với môi trường Vietmed",
-    description: "Tôi tìm hiểu nội quy công ty, tác phong làm việc và cách phối hợp giữa các phòng ban." },
-  { step: "02", label: "Đóng gói và giao hàng", title: "Chuẩn bị thiết bị tại kho",
-    description: "Tôi tham gia đóng gói và giao hàng, qua đó hiểu rõ hơn công việc chuẩn bị trước khi đưa máy đến cơ sở y tế." },
-  { step: "03", label: "Sản phẩm và lắp đặt", title: "Hỗ trợ lắp đặt tại cơ sở y tế",
-    description: "Tôi tìm hiểu các dòng thiết bị Vietmed phân phối và cùng các kỹ sư hỗ trợ lắp đặt tại hiện trường." },
-  { step: "04", label: "Thực hành", title: "Thao tác trên máy siêu âm và thiết bị vật lý trị liệu",
-    description: "Dưới sự hướng dẫn của kỹ sư, tôi thực hành điều chỉnh hình ảnh siêu âm và lựa chọn chương trình trên thiết bị vật lý trị liệu." },
-  { step: "05", label: "Kết thúc thử việc", title: "Tự đánh giá và đề xuất kế hoạch phát triển",
-    description: "Tôi tổng hợp những gì đã học, xác định các kỹ năng cần rèn thêm và đề xuất hướng phát triển tại Vietmed." },
-];
-
 export const sectionNavigation = [
   { id: "home", label: "Trang chủ", icon: "home" },
   { id: "about", label: "Giới thiệu", icon: "person" },
   { id: "vietmed", label: "Vietmed", icon: "building" },
   { id: "journey", label: "Hành trình", icon: "timeline" },
-  { id: "capabilities", label: "Thiết bị", icon: "code" },
+  { id: "capabilities", label: "Thiết bị", icon: "scan" },
+  { id: "software", label: "Phần mềm", icon: "code" },
+  { id: "album", label: "Album", icon: "document" },
   { id: "education", label: "Phát triển", icon: "book" },
   { id: "contact", label: "Liên hệ", icon: "mail" },
 ];

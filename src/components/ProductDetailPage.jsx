@@ -45,15 +45,15 @@ export default function ProductDetailPage({ product }) {
           </div>
 
           <section className="scroll-mt-28 border-y border-slate-200 py-9" id="learning">
-            <p className="font-mono text-xs uppercase tracking-[.15em] text-vietmed-800">06 / Nội dung đang tìm hiểu</p><h2 className="mt-3 text-2xl font-semibold text-slate-950">Chủ đề tự học</h2><p className="mt-3 leading-7 text-slate-600">Tôi tập trung vào các nội dung sau khi đọc tài liệu của từng mẫu máy.</p>
+            <p className="font-mono text-xs uppercase tracking-[.15em] text-vietmed-800">06 / Nội dung đang tìm hiểu</p><h2 className="mt-3 text-2xl font-semibold text-slate-950">Chủ đề tự học</h2><p className="mt-3 leading-7 text-slate-600">Các nội dung cần đối chiếu với tài liệu kỹ thuật của từng mẫu máy.</p>
             <ol className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">{product.topics.map((topic, index) => <li className="flex gap-3 text-sm leading-6 text-slate-700" key={topic}><span className="font-mono text-xs text-vietmed-800">0{index + 1}</span><span>{topic}</span></li>)}</ol>
           </section>
           <section className="scroll-mt-28 py-9" id="assessment">
             <h2 className="text-2xl font-semibold text-slate-950">Tự đánh giá</h2>
-            <p className="mt-3 leading-7 text-slate-600">{study.experience ?? "Đến nay, tôi chủ yếu tìm hiểu nhóm thiết bị này qua tài liệu. Bước tiếp theo là thực hành trên máy dưới sự hướng dẫn của kỹ sư phụ trách."}</p>
+            <p className="mt-3 leading-7 text-slate-600">{study.experience ?? "Đã tìm hiểu cấu tạo và nguyên lý qua tài liệu của hãng. Cần thực hành thêm trên máy dưới sự hướng dẫn của kỹ sư phụ trách."}</p>
           </section>
           {evidence.length > 0 && <section className="scroll-mt-28 border-t border-slate-200 py-9" id="evidence">
-            <h2 className="text-2xl font-semibold text-slate-950">Minh chứng tại hiện trường</h2>
+            <h2 className="text-2xl font-semibold text-slate-950">Ảnh chụp tại cơ sở y tế</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {evidence.map(photo => <figure key={photo.src}>
                 <a href={photo.src}><img className="aspect-square w-full rounded-lg object-cover" src={previews[photo.src]?.src ?? photo.src} alt={photo.alt} loading="lazy" /></a>
@@ -64,7 +64,7 @@ export default function ProductDetailPage({ product }) {
         </div>
 
         <aside className="h-fit border-t-2 border-medical-navy bg-slate-50 p-5 lg:sticky lg:top-24">
-          <p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500">Trong trang này</p><nav className="mt-4 grid gap-1">{productDetailSections.map((section) => <a className="px-2 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-vietmed-800" href={`#${section.id}`} key={section.id}>{section.title}</a>)}<a className="px-2 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-vietmed-800" href="#assessment">Tự đánh giá</a>{evidence.length > 0 && <a className="px-2 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-vietmed-800" href="#evidence">Minh chứng</a>}</nav>
+          <p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500">Trong trang này</p><nav className="mt-4 grid gap-1">{productDetailSections.map((section) => <a className="px-2 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-vietmed-800" href={`#${section.id}`} key={section.id}>{section.title}</a>)}<a className="px-2 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-vietmed-800" href="#assessment">Tự đánh giá</a>{evidence.length > 0 && <a className="px-2 py-2 text-sm text-slate-600 transition hover:bg-white hover:text-vietmed-800" href="#evidence">Ảnh thực tế</a>}</nav>
           <div className="mt-5 border-t border-slate-200 pt-4"><p className="text-xs leading-5 text-slate-500">Thông số trên trang áp dụng cho mẫu máy tham khảo. Cấu hình tại từng cơ sở có thể khác nhau.</p></div>
         </aside>
       </div>

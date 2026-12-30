@@ -785,15 +785,6 @@ html[data-theme="dark"] .hero-name-accent {
   animation: hero-caret 1.1s steps(2, start) infinite;
 }
 
-.hero-primary-button {
-  background: #f87171;
-  box-shadow: 0 12px 32px rgb(180 35 54 / 18%);
-}
-
-.hero-primary-button:hover {
-  background: #941d2d;
-}
-
 .hero-portrait {
   box-shadow: 0 28px 90px rgb(0 0 0 / 50%), 0 0 70px rgb(127 29 29 / 16%);
   transition: box-shadow 350ms ease;

@@ -35,7 +35,7 @@ export default function SiteHeader({ activeSection = "home", isProductPage = fal
         ) : (
           <>
             <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Điều hướng chính">
-              {sectionNavigation.map((item) => <a className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold transition 2xl:px-3 2xl:text-xs ${activeSection === item.id ? "bg-vietmed-50 text-vietmed-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`} href={`#${item.id}`} aria-current={activeSection === item.id ? "location" : undefined} key={item.id}>{item.label}</a>)}
+              {sectionNavigation.filter(item => item.id !== "contact").map((item) => <a className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold transition 2xl:px-3 2xl:text-xs ${activeSection === item.id ? "bg-vietmed-50 text-vietmed-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`} href={`#${item.id}`} aria-current={activeSection === item.id ? "location" : undefined} key={item.id}>{item.label}</a>)}
             </nav>
 
             <div className="flex shrink-0 items-center gap-2">

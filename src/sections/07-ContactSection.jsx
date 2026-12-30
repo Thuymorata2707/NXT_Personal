@@ -1,4 +1,18 @@
-import { aboutProfile } from "../data/aboutProfile.js";
+// 07 · Liên hệ, tổng kết và cam kết
+import ReportLink from "../components/ReportLink.jsx";
+import { aboutProfile } from "./02-AboutSection.jsx";
+
+const content = {
+  title: "Liên hệ",
+  accent: "và góp ý",
+  closingLabel: "Kết thúc thử việc",
+  closingTitle: "Kết quả và nội dung cần bổ sung",
+};
+
+export const closing = {
+  summary: "Đã tham gia chuẩn bị thiết bị, hỗ trợ lắp đặt và hướng dẫn sử dụng máy siêu âm. Phần thực hành có sự hướng dẫn của kỹ sư phụ trách. Cần tích lũy thêm kinh nghiệm bảo trì và xử lý sự cố trước khi đảm nhận công việc độc lập.",
+  thanks: "Tôi xin cảm ơn Ban Lãnh đạo và các anh chị phòng Kỹ thuật đã hướng dẫn chuyên môn và tạo điều kiện cho tôi thực hành tại các cơ sở y tế.",
+};
 
 const contactDetails = [
   { label: "Email", value: "xuanthuy@vietmed.vn", href: "mailto:xuanthuy@vietmed.vn", icon: "mail" },
@@ -12,7 +26,7 @@ const messageRecipient = "xuanthuy@vietmed.vn";
 function openEmailDraft(event) {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
-  const subject = `Liên hệ từ portfolio: ${formData.get("subject")}`;
+  const subject = `Góp ý cho báo cáo thử việc: ${formData.get("subject")}`;
   const body = [
     `Họ và tên: ${formData.get("name")}`,
     `Email: ${formData.get("email")}`,
@@ -42,7 +56,7 @@ export default function ContactSection() {
         <div className="contact-intro">
           <p className="font-mono text-xs font-semibold uppercase tracking-[.17em] text-red-700">Liên hệ · {aboutProfile.name}</p>
           <h2 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-slate-950 sm:text-5xl">
-            Trao đổi và<br />góp ý cho báo cáo
+            {content.title}<br />{content.accent}
           </h2>
           <p className="contact-intro__description">
             {aboutProfile.role} · {aboutProfile.location}
@@ -95,12 +109,13 @@ export default function ContactSection() {
       </div>
 
       <div id="thank-you" className="mt-12 border-t border-slate-200 pt-7 md:mt-16">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[.18em] text-vietmed-800">Tổng kết và cam kết</p>
+        <p className="font-mono text-xs font-semibold uppercase tracking-[.18em] text-vietmed-800">{content.closingLabel}</p>
         <div className="mt-3 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <h3 className="text-2xl font-semibold leading-tight tracking-[-.035em] text-slate-950 sm:text-3xl">Tôi mong được tiếp tục phát triển tại Vietmed</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{aboutProfile.summary}</p>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{aboutProfile.thanks}</p>
+            <h3 className="text-2xl font-semibold leading-tight tracking-[-.035em] text-slate-950 sm:text-3xl">{content.closingTitle}</h3>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{closing.summary}</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">{closing.thanks}</p>
+            <ReportLink />
           </div>
           <a className="font-semibold text-vietmed-800 transition-colors hover:text-vietmed-900 md:text-right" href="#home">Trở về đầu trang ↑</a>
         </div>

@@ -1,17 +1,17 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { animate, inView } from "motion/react";
+import HeroSection from "./sections/01-HeroSection.jsx";
 import AboutSection from "./sections/02-AboutSection.jsx";
 import CompanyOverviewSection from "./sections/03-CompanyOverviewSection.jsx";
+import SoftwareSection from "./sections/SoftwareSection.jsx";
+import JourneySection, { WorkAlbum } from "./sections/04-JourneySection.jsx";
+import EquipmentSection, { Results } from "./sections/05-EquipmentSection.jsx";
+import EducationSection from "./sections/06-EducationSection.jsx";
+import ContactSection from "./sections/07-ContactSection.jsx";
 import CursorSpotlight from "./components/CursorSpotlight.jsx";
-import EducationSection from "./sections/09-EducationSection.jsx";
-import HeroSection from "./sections/01-HeroSection.jsx";
-import ProductsSection from "./sections/06-ProductsSection.jsx";
-import ContactSection from "./sections/14-ContactSection.jsx";
-
 import SectionNavigation from "./components/SectionNavigation.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
-import WorkTimeline from "./sections/04-WorkTimeline.jsx";
 import { sectionNavigation } from "./data/portfolio.js";
 import { productDetails } from "./data/productDetails.js";
 
@@ -118,8 +118,11 @@ export default function App() {
         <HeroSection />
         <AboutSection />
         <CompanyOverviewSection />
-        <WorkTimeline />
-        <ProductsSection />
+        <JourneySection />
+        <EquipmentSection />
+        <SoftwareSection />
+        <WorkAlbum />
+        <section className="mx-auto max-w-[1160px] px-4" aria-label="Kết quả và tự đánh giá"><Results standalone /></section>
         <EducationSection />
         <ContactSection />
       </main>

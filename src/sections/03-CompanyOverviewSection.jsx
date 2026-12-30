@@ -1,5 +1,24 @@
-import { companyBrands, companyFacts, companyPhoto, hospitalPartners, vietmedLogo } from "../data/portfolio.js";
+// 03 · Vietmed
+import { companyBrands, companyPhoto, hospitalPartners, vietmedLogo } from "../data/portfolio.js";
 import SectionHeading from "../components/SectionHeading.jsx";
+
+const content = {
+  kicker: "Môi trường làm việc",
+  description: "Bộ phận thử việc là phòng Kỹ thuật tại Hà Nội, chuyên môn chính là thiết bị chẩn đoán hình ảnh.",
+  company: "Công ty TNHH Thiết bị và Công nghệ Y tế Việt Nam",
+  overview: "Vietmed được thành lập ngày 17 tháng 6 năm 2005 tại Hà Nội. Công ty phân phối thiết bị chẩn đoán hình ảnh, nội soi, xét nghiệm và phục hồi chức năng.",
+  brands: "Các thương hiệu thiết bị",
+  partners: "Bệnh viện và cơ sở y tế",
+};
+
+const companyFacts = [
+  { label: "Siêu âm", value: "Máy siêu âm Alpinion X-CUBE" },
+  { label: "Nội soi", value: "Hệ thống nội soi tiêu hóa SonoScape" },
+  { label: "Phục hồi chức năng", value: "Thiết bị vật lý trị liệu Minato và Vishee" },
+  { label: "Xét nghiệm", value: "Máy xét nghiệm Mindray và Fujirebio" },
+  { label: "Bộ phận", value: "Phòng Kỹ thuật" },
+  { label: "Vị trí của tôi", value: "Kỹ sư Chẩn đoán hình ảnh" },
+];
 
 const sources = [
   ["Giới thiệu Vietmed", "https://vietmed.vn/pages/about-us"],
@@ -11,8 +30,8 @@ export default function CompanyOverviewSection() {
     <section className="mx-auto max-w-[1160px] scroll-mt-28 px-4 py-12 md:py-16" id="vietmed">
       <div data-reveal>
         <SectionHeading
-          kicker="Môi trường làm việc"
-          description="Qua những chia sẻ của Ban Lãnh đạo và các kỹ sư, tôi hiểu rằng muốn tư vấn đúng cấu hình, trước hết phải hiểu nguyên lý thiết bị và nhu cầu của người sử dụng."
+          kicker={content.kicker}
+          description={content.description}
         >
           Vietmed
         </SectionHeading>
@@ -45,13 +64,10 @@ export default function CompanyOverviewSection() {
               <img className="w-24 shrink-0 rounded-lg bg-white p-2 sm:w-32" src={vietmedLogo} alt="Vietmed" loading="lazy" />
             </div>
             <h3 className="mt-5 max-w-2xl text-2xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-[28px]">
-              Công ty TNHH Thiết bị và Công nghệ Y tế Việt Nam
+              {content.company}
             </h3>
             <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-              Thành lập tại Hà Nội ngày 17 tháng 6 năm 2005, Vietmed hoạt động
-              trong lĩnh vực thiết bị và công nghệ y tế. Công ty phân phối nhiều
-              dòng thiết bị phục vụ chẩn đoán hình ảnh, nội soi, xét nghiệm và
-              phục hồi chức năng.
+              {content.overview}
             </p>
             <div className="mt-7 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-[.8fr_1.2fr] sm:gap-8">
               <div className="flex items-baseline gap-3">
@@ -91,7 +107,7 @@ export default function CompanyOverviewSection() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 className="mt-1 text-lg font-semibold tracking-tight text-slate-950">
-                  Các thương hiệu thiết bị
+                  {content.brands}
                 </h3>
               </div>
             </div>
@@ -130,7 +146,7 @@ export default function CompanyOverviewSection() {
           </div>
 
           <div className="border-t border-slate-200 pt-5">
-            <h3 className="text-lg font-semibold tracking-tight text-slate-950">Bệnh viện và cơ sở y tế</h3>
+            <h3 className="text-lg font-semibold tracking-tight text-slate-950">{content.partners}</h3>
             <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5">
               {hospitalPartners.map((hospital) => (
                 <a

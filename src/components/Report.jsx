@@ -1,30 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { aboutProfile } from "../data/aboutProfile.js";
-import { companyPhoto, workTimeline, fieldwork, vietmedLogo } from "../data/portfolio.js";
+import { aboutProfile } from "../sections/02-AboutSection.jsx";
+import { companyPhoto, fieldwork, vietmedLogo } from "../data/portfolio.js";
 import { productCards } from "../data/productDetails.js";
 import previews from "../data/previews.json";
-import { stages, lessons } from "../sections/09-EducationSection.jsx";
-import Results from "./Results.jsx";
+import { stages, lessons } from "../sections/06-EducationSection.jsx";
+import { workTimeline } from "../sections/04-JourneySection.jsx";
+import { Results } from "../sections/05-EquipmentSection.jsx";
+import { closing } from "../sections/07-ContactSection.jsx";
+
+import { project } from "../sections/SoftwareSection.jsx";
+import ReportLink from "./ReportLink.jsx";
 
 const pages = [
   { title: "Báo cáo kết thúc thử việc", image: "/optimized/avt.webp",
     content: <><h3>{aboutProfile.name}</h3><p>{aboutProfile.role}<br />{aboutProfile.location} · {aboutProfile.period}</p></> },
   { title: "Nội dung báo cáo", image: companyPhoto.src },
-  { title: "Lộ trình học việc và thực hành", content: workTimeline.map(item =>
+  { title: "Công việc trong thời gian thử việc", content: workTimeline.map(item =>
     <div key={item.step}><h3>{item.step} · {item.label}</h3><p>{item.title}</p></div>) },
-  { title: "Kết quả và tự đánh giá", content: <Results /> },
+  { title: project.title, image: project.image, content: <>
+    <p>{project.intro}</p><h3>Giao diện với dữ liệu minh họa</h3><p>{project.features.map(([name]) => name).join(" · ")}</p>
+  </> },
   { title: "Các nhóm thiết bị", content: productCards.map(item =>
     <div key={item.category}><h3>{item.title}</h3><p>{item.summary}</p></div>) },
   ...fieldwork.map(item => ({
     title: item.category, image: previews[item.src]?.src ?? item.src,
     content: <><h3>{item.title}</h3><p>{item.note}</p></>,
   })),
-  { title: "Bài học từ Ban Lãnh đạo", content: lessons.map(([name, text]) =>
+  { title: "Phương pháp tự học", content: lessons.map(([name, text]) =>
     <div key={name}><h3>{name}</h3><p>{text}</p></div>) },
-  { title: "Định hướng và đề xuất", content: stages.map(item =>
+  { title: "Kết quả và tự đánh giá", content: <Results /> },
+  { title: "Lộ trình dự kiến sau thử việc", content: stages.map(item =>
     <div key={item.period}><h3>{item.period}</h3><p>{item.goals.join(" ")}</p></div>) },
-  { title: "Tổng kết và cam kết", content: <><p>{aboutProfile.summary}</p><p className="mt-6">{aboutProfile.thanks}</p></> },
+  { title: "Kết quả thử việc", content: <><p>{closing.summary}</p><p className="mt-6">{closing.thanks}</p><ReportLink /></> },
 ];
 
 function Slide({ index, go }) {

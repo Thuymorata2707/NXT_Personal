@@ -1,5 +1,6 @@
-import { aboutProfile } from "../data/aboutProfile.js";
+import { aboutProfile } from "./02-AboutSection.jsx";
 import Report from "../components/Report.jsx";
+
 import {
   motion,
   useMotionValue,
@@ -71,9 +72,9 @@ function PortraitCard() {
   };
 
   return (
-    <div className="hero-art relative mx-auto grid min-h-[430px] w-full max-w-[520px] place-items-center [perspective:1100px] sm:min-h-[560px] lg:min-h-[680px]">
+    <div className="hero-art relative mx-auto grid min-h-[460px] w-full max-w-[520px] place-items-center [perspective:1100px] sm:min-h-[560px] lg:min-h-[680px]">
       <motion.div
-        className="hero-portrait relative aspect-[.76] w-[min(76%,390px)] overflow-hidden rounded-[30px] border border-white/15 bg-slate-950 shadow-2xl shadow-black/40 sm:w-[min(74%,430px)]"
+        className="hero-portrait relative aspect-[.76] w-[min(90%,390px)] overflow-hidden rounded-[30px] border border-white/15 bg-slate-950 shadow-2xl shadow-black/40 sm:w-[min(74%,430px)]"
         onPointerMove={handlePointerMove}
         onPointerLeave={resetTilt}
         style={{ rotateX, rotateY, transformPerspective: 1100 }}
@@ -92,7 +93,7 @@ function PortraitCard() {
       </motion.div>
 
       <motion.div
-        className="hero-code-panel absolute bottom-10 left-0 z-10 hidden max-w-[285px] rounded-2xl border border-white/15 bg-[#0a0e13]/90 p-4 shadow-xl backdrop-blur-xl sm:block lg:bottom-16 lg:left-[-18px]"
+        className="hero-code-panel max-sm:origin-bottom-left max-sm:scale-[.84] absolute bottom-20 left-0 z-10 max-w-[285px] rounded-2xl border border-white/15 bg-[#0a0e13]/90 p-4 shadow-xl backdrop-blur-xl sm:bottom-24 lg:left-[-18px] xl:bottom-16"
         animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
         transition={reduceMotion ? undefined : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -104,7 +105,7 @@ function PortraitCard() {
         <pre className="font-mono text-[11px] leading-5 text-slate-300"><span className="text-red-300">const</span> profile = {"{\n"}  role: <span className="text-emerald-300">"Kỹ sư thiết bị y tế"</span>,{"\n"}  focus: <span className="text-emerald-300">"Chẩn đoán hình ảnh"</span>,{"\n"}  base: <span className="text-emerald-300">"Hà Nội"</span>{"\n"}{"}"}</pre>
       </motion.div>
 
-      <div className="hero-open-badge absolute bottom-2 right-0 z-10 flex items-center gap-3 rounded-2xl border border-white/15 bg-black/70 px-4 py-3 shadow-xl backdrop-blur-xl sm:bottom-8 sm:right-[-8px] sm:px-5 sm:py-4">
+      <div className="hero-open-badge absolute bottom-2 right-0 z-10 flex items-center gap-3 rounded-2xl border border-white/15 bg-black/70 px-4 py-3 shadow-xl backdrop-blur-xl sm:bottom-2 sm:right-[-8px] xl:bottom-8 sm:px-5 sm:py-4">
         <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl" aria-hidden="true">
           <img
             className="size-9 object-contain p-1"
@@ -115,7 +116,7 @@ function PortraitCard() {
         </span>
         <span>
           <strong className="block text-xs font-semibold text-white">Thiết bị y tế</strong>
-          <small className="mt-0.5 block text-[10px] text-slate-400">Chủ động học hỏi · Tận tâm phục vụ</small>
+          <small className="mt-0.5 block text-[10px] text-slate-400">Phòng Kỹ thuật · Hà Nội</small>
         </span>
         <span className="ml-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300">Vietmed</span>
       </div>
@@ -125,43 +126,27 @@ function PortraitCard() {
 
 export default function HeroSection() {
   return (
-    <section
-      id="home"
-      aria-label="Giới thiệu báo cáo"
-      className="portfolio-hero relative isolate mx-auto grid min-h-[720px] max-w-[1160px] scroll-mt-28 grid-cols-1 items-center gap-8 px-4 py-7 text-slate-950 sm:py-16 lg:min-h-[calc(100dvh-76px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:items-start lg:pt-10 lg:pb-0"
-    >
-      <div className="hero-copy relative z-10 py-4 lg:py-0">
-        <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/75 px-4 py-2.5 text-xs text-slate-600 shadow-[0_8px_28px_rgba(22,50,79,.08)] backdrop-blur-md">
-          <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
-          <span className="font-medium">{aboutProfile.period}</span>
-          <span className="hidden text-slate-300 sm:inline">|</span>
-          <span className="hidden sm:inline">Vietmed · Hà Nội</span>
-        </div>
-
-        <p className="mt-7 font-mono text-sm tracking-[.12em] text-vietmed-700 sm:mt-14">BÁO CÁO KẾT THÚC THỬ VIỆC</p>
-        <h1 className="mt-3 max-w-3xl text-[clamp(3rem,4.4vw,4.5rem)] font-semibold leading-[.98] tracking-[-.065em] text-slate-950">
+    <section id="home" aria-label="Giới thiệu báo cáo" className="profile-cover mx-auto grid max-w-[1160px] scroll-mt-28 items-center gap-8 px-4 py-10 lg:grid-cols-[1.15fr_1fr]">
+      <div className="hero-copy">
+        <p className="text-sm font-semibold text-vietmed-800">Phòng Kỹ thuật · Vietmed Hà Nội</p>
+        <p className="mt-1 text-sm text-slate-500">{aboutProfile.period}</p>
+        <p className="mt-9 text-xs font-semibold uppercase tracking-[.16em] text-slate-500">Báo cáo kết thúc thử việc</p>
+        <h1 className="mt-3 text-[clamp(2rem,8.6vw,4.15rem)] font-semibold leading-[1.15] tracking-[-.055em] text-slate-950">
           Nguyễn Xuân <span className="hero-name-accent">Thuỷ</span>
         </h1>
         <p className="hero-terminal mt-6 font-mono text-base text-slate-600 sm:text-xl" aria-label={HERO_ROLE}>
           <span className="text-vietmed-700" aria-hidden="true">&gt;</span> <TypedRole />
         </p>
-        <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-          Tại Vietmed, tôi học cách vận dụng kiến thức về thiết bị chẩn đoán hình ảnh vào công việc thực tế, từ hỗ trợ lắp đặt đến thực hành trên máy siêu âm. Nền tảng công nghệ thông tin giúp tôi tìm hiểu cách hệ thống xử lý tín hiệu và tạo ảnh.
+        <p className="mt-6 max-w-[48ch] leading-7 text-slate-600 sm:text-lg sm:leading-8">
+          Tôi hỗ trợ lắp đặt và hướng dẫn sử dụng máy siêu âm tại cơ sở y tế. Với nền tảng công nghệ thông tin, tôi còn phát triển phần mềm giúp phòng Kỹ thuật theo dõi thiết bị và điều phối công việc.
         </p>
-
-        <div className="mt-8 flex flex-wrap gap-2 max-sm:text-sm">
-          <a className="hero-primary-button inline-flex min-h-12 items-center gap-2 rounded-full px-3 sm:px-6 font-semibold text-slate-950 transition hover:-translate-y-0.5" href="#journey">
-            Xem hành trình <span aria-hidden="true">↗</span>
-          </a>
-          <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-slate-300 bg-white/70 px-3 sm:px-6 font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white" href="#products">
-            Xem thiết bị <span aria-hidden="true">↓</span>
-          </a>
+        <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
+          <a className="rounded-full bg-vietmed-700 px-5 py-3.5 text-white transition hover:bg-vietmed-800" href="#journey">Xem công việc ↓</a>
+          <a className="rounded-full border border-slate-300 px-5 py-3.5 text-slate-700 transition hover:bg-slate-100" href="#software">Dự án phần mềm ↗</a>
         </div>
-
         <Report />
       </div>
       <PortraitCard />
-      <span className="hero-scroll-cue pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 font-mono text-[9px] uppercase tracking-[.3em] text-slate-500 lg:block">Cuộn để khám phá <span className="mt-2 block text-center text-base">↓</span></span>
     </section>
   );
 }

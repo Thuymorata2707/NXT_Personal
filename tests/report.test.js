@@ -38,3 +38,14 @@ for (const product of productCards) {
     checkImage(product.image);
   });
 }
+
+test("Tài nguyên 3D, video và ảnh minh họa có sẵn trong bản phát hành", () => {
+  const glb = readFileSync("public/xcube50.glb");
+  assert.equal(glb.toString("ascii", 0, 4), "glTF");
+  assert.equal(glb.readUInt32LE(8), glb.length);
+  for (const file of ["fieldwork.mp4", "dashboard-demo.mp4"]) {
+    assert.equal(readFileSync("public/" + file).toString("ascii", 4, 8), "ftyp");
+  }
+  checkImage("/optimized/fieldwork-cover.webp");
+  checkImage("/optimized/dashboard-demo.webp");
+});
